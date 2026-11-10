@@ -373,21 +373,30 @@
       
       <div class="card-grid">
         <!-- Enhancement 1 -->
-        <div class="card">
-          <div class="card-category">Category One</div>
+        <div class="card" style="border-top: 4px solid var(--primary-light);">
+          <div class="card-category" style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Category One</span>
+            <span style="background: #dcfce7; color: #166534; font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 700;">✓ Completed (Milestone Two)</span>
+          </div>
           <h3>Software Design & Engineering</h3>
           <p>
             <strong>Origin:</strong> CS 320 Software Testing & QA (Java Contact/Task Service)<br><br>
-            Refactoring monolithic, in-memory service classes into a decoupled, layered RESTful architecture adhering to Controller-Service-Repository patterns, 
-            GoF Builder/Factory creational patterns, and automated JUnit 5/Mockito test coverage.
+            Transformed a monolithic in-memory service into an enterprise, multi-tier Controller-Service-Repository architecture. 
+            Engineered an immutable domain model with GoF Builder pattern, fail-fast boundary validation, thread-safe concurrent storage 
+            (ConcurrentHashMap), copy-builder <code>toBuilder()</code> mutation workflow, and 77 automated JUnit 5/Mockito tests achieving 93% code coverage.
           </p>
           <div class="tech-tags">
-            <span class="tech-tag">Java</span>
-            <span class="tech-tag">RESTful API</span>
-            <span class="tech-tag">JUnit 5</span>
+            <span class="tech-tag">Java 17</span>
             <span class="tech-tag">GoF Builder</span>
+            <span class="tech-tag">Controller-Service-Repo</span>
+            <span class="tech-tag">JUnit 5 & Mockito</span>
+            <span class="tech-tag">JaCoCo 93% Cov</span>
           </div>
-          <span class="btn btn-secondary">Milestone Two</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;">
+            <a href="narratives/Milestone_Two_Software_Design_Narrative.md" class="btn" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;">Read Narrative</a>
+            <a href="https://github.com/BoomBloom/CS320-final-project" target="_blank" class="btn btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;">GitHub Repository</a>
+            <a href="artifacts/software-design/Mohannad_Abuimeish_CS499_Milestone_Two_Artifacts.zip" class="btn btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;">Download Artifacts (.zip)</a>
+          </div>
         </div>
 
         <!-- Enhancement 2 -->
