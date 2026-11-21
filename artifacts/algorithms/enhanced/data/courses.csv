@@ -1,0 +1,22 @@
+# ABCU Academic Advising Course Catalog
+# Format: courseNumber,courseName[,prerequisite1,prerequisite2,...]
+CS100,Introduction to Computer Science
+CS200,Object-Oriented Programming,CS100
+CS210,Programming Languages,CS200
+CS250,Software Development Lifecycle,CS200
+CS300,Data Structures and Algorithms,CS200,MATH201
+CS305,Software Security,CS300
+CS320,Software Testing and Quality Assurance,CS250
+CS330,Computational Graphics and Visualization,CS300,MATH202
+CS340,Client-Server Development,CS300
+CS360,Mobile Architecture and Programming,CS300
+CS370,Current and Emerging Trends in CS,CS305
+CS405,Secure Coding,CS305
+CS410,Software Reverse Engineering,CS305
+CS465,Full Stack Development I,CS340
+CS470,Full Stack Development II,CS465
+CS499,Computer Science Capstone,CS300,CS320,CS340
+MATH201,Discrete Mathematics
+MATH202,Linear Algebra,MATH201
+ENG101,College Composition I
+ENG102,College Composition II,ENG101

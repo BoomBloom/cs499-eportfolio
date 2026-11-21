@@ -1,0 +1,9 @@
+# ABCU Curriculum with Circular Prerequisite Deadlock
+# Used for verifying Graph Cycle Detection (DFS 3-coloring)
+CS100,Introduction to Computer Science
+CS200,Object-Oriented Programming,CS100
+CS300,Data Structures and Algorithms,CS200
+CS501,Distributed Operating Systems,CS502
+CS502,Advanced Network Protocols,CS503
+CS503,Cloud Computing Architectures,CS501
+CS499,Computer Science Capstone,CS300

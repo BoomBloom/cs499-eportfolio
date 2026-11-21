@@ -405,16 +405,23 @@
           <h3>Algorithms & Data Structures</h3>
           <p>
             <strong>Origin:</strong> CS 300 Data Structures (C++ Course Advising BST)<br><br>
-            Upgrading an unbalanced Binary Search Tree prone to $O(n)$ degradation into a self-balancing AVL Tree guaranteeing $O(\log n)$ search time, 
-            eliminating memory leaks via modern C++ smart pointers (RAII), and implementing microsecond benchmark profiling.
+            Upgraded an unbalanced Binary Search Tree prone to $O(n)$ degradation into a self-balancing AVL Tree guaranteeing strict $O(\log n)$ search time, 
+            eliminating memory leaks via modern C++20 smart pointers (RAII), implementing 3-color DFS prerequisite cycle detection and Kahn's topological sort, 
+            and delivering a 1,277x empirical search speedup verified through <code>std::chrono</code> benchmarking.
           </p>
           <div class="tech-tags">
             <span class="tech-tag">C++20</span>
-            <span class="tech-tag">AVL Tree</span>
-            <span class="tech-tag">Big-O Optimization</span>
-            <span class="tech-tag">Smart Pointers</span>
+            <span class="tech-tag">AVL Tree (LL, RR, LR, RL)</span>
+            <span class="tech-tag">RAII std::unique_ptr</span>
+            <span class="tech-tag">DAG Cycle Detection</span>
+            <span class="tech-tag">Topological Sort</span>
+            <span class="tech-tag">std::chrono 1,277x Speedup</span>
           </div>
-          <span class="btn btn-secondary">Milestone Three</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;">
+            <a href="narratives/Milestone_Three_Algorithms_Narrative.md" class="btn" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;">Read Narrative</a>
+            <a href="https://github.com/BoomBloom/CS300-ABCU-Advising-Program" target="_blank" class="btn btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;">GitHub Repository</a>
+            <a href="artifacts/algorithms/Mohannad_Abuimeish_CS499_Milestone_Three_Artifacts.zip" class="btn btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;">Download Artifacts (.zip)</a>
+          </div>
         </div>
 
         <!-- Enhancement 3 -->
