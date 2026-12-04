@@ -4,7 +4,7 @@
 **Degree:** Bachelor of Science in Computer Science  
 **Specialization:** Enterprise Software Engineering, Backend Systems Architecture & Full-Stack API Integration  
 **Live ePortfolio Site:** [https://boombloom.github.io/cs499-eportfolio/](https://boombloom.github.io/cs499-eportfolio/)  
-**Milestone One Code Review Video:** [https://youtu.be/QhhhAli65uo](https://youtu.be/QhhhAli65uo)
+**Milestone One Code Review Video:** [https://youtu.be/QhhhAIi65uo](https://youtu.be/QhhhAIi65uo)
 
 ---
 
@@ -52,7 +52,7 @@ cs499-eportfolio/
 | Deliverable | Category | Origin | Summary of Achievement | Primary Outcomes |
 | :--- | :--- | :--- | :--- | :--- |
 | **Professional Self-Assessment** | Holistic Synthesis | Program-Wide (`CS 250`, `CS 255`, `CS 305`, `CS 360`, `CS 370`, `CS 465`, Capstone) | Presented first on ePortfolio; synthesizes academic growth, team/stakeholder skills, security mindset, and artifact alignment. | **Outcomes 1–5** |
-| **Milestone 1: Code Review** | Informal Code Review | CS 320, CS 300, CS 340 | 13.5-minute video walkthrough analyzing pre-enhanced functionality, vulnerabilities, and enhancement roadmap ([YouTube](https://youtu.be/QhhhAli65uo)). | **Outcomes 1, 2, 5** |
+| **Milestone 1: Code Review** | Informal Code Review | CS 320, CS 300, CS 340 | 13.5-minute video walkthrough analyzing pre-enhanced functionality, vulnerabilities, and enhancement roadmap ([YouTube](https://youtu.be/QhhhAIi65uo)). | **Outcomes 1, 2, 5** |
 | **Milestone 2: Enhancement 1** | Software Design & Engineering | CS 320 (Java Contact/Task Service) | Controller-Service-Repository architecture, immutable GoF Builder + `toBuilder()`, `ConcurrentHashMap`, 77 JUnit 5/Mockito tests (93% JaCoCo coverage). | **Outcomes 1, 4, 5** |
 | **Milestone 3: Enhancement 2** | Algorithms & Data Structures | CS 300 (C++ Course Advising BST) | Self-balancing C++20 AVL Tree (`std::unique_ptr` RAII), CourseGraph DAG (3-color DFS + Kahn's topological sort), 1,277.53x search speedup, 10/10 unit tests. | **Outcomes 3, 4, 5** |
 | **Milestone 4: Enhancement 3** | Databases | CS 340 (Python / MongoDB Dashboard) | `.env` secret isolation, bcrypt + HS256 JWT RBAC, `$jsonSchema` & Pydantic v2, compound ESR index (99.33% scan reduction), 15.52x `$facet` pipelines, 27/27 PyTest passing. | **Outcomes 1–5** |
