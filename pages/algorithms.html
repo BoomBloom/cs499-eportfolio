@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enhancement Two: Algorithms &amp; Data Structures | Mohannad Abuimeish ePortfolio</title>
+  <style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #3b82f6;
+  --secondary: #0f172a;
+  --accent: #0ea5e9;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #334155;
+  --text-heading: #0f172a;
+  --border: #e2e8f0;
+  --tag-bg: #eff6ff;
+  --tag-text: #1d4ed8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  color: var(--text);
+  background-color: var(--bg);
+}
+header {
+  background-color: var(--secondary);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+}
+nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.nav-brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+.nav-brand span { color: var(--accent); }
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.nav-links a:hover, .nav-links a.active { color: #fff; }
+.sub-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #fff;
+  padding: 3rem 2rem;
+}
+.sub-hero-inner { max-width: 1100px; margin: 0 auto; }
+.sub-hero .eyebrow {
+  color: #7dd3fc;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.5rem;
+}
+.sub-hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.6rem; }
+.sub-hero p { color: #cbd5e1; max-width: 780px; font-size: 1.05rem; }
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+}
+.btn {
+  display: inline-block;
+  background-color: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.55rem 1.05rem;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.88rem;
+  border: 1px solid rgba(255,255,255,0.18);
+  transition: background-color 0.2s;
+}
+.btn:hover { background-color: var(--primary-light); }
+.btn-light {
+  background-color: #ffffff;
+  color: var(--secondary);
+  border: 1px solid #cbd5e1;
+}
+.btn-light:hover { background-color: #e2e8f0; }
+main {
+  max-width: 1100px;
+  margin: 2.5rem auto 4rem auto;
+  padding: 0 1.5rem;
+}
+.panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.2rem;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  margin-bottom: 2.25rem;
+}
+.panel h2 {
+  font-size: 1.55rem;
+  color: var(--text-heading);
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0.5rem;
+  margin: 1.75rem 0 1rem 0;
+}
+.panel h2:first-child { margin-top: 0; }
+.panel h3 {
+  font-size: 1.18rem;
+  color: var(--primary);
+  margin: 1.35rem 0 0.55rem 0;
+}
+.panel p { margin-bottom: 0.9rem; color: #334155; }
+.panel ul, .panel ol { margin: 0.5rem 0 1rem 1.5rem; }
+.panel li { margin-bottom: 0.45rem; }
+.panel code {
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 0.12rem 0.38rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #f1f5f9;
+  color: var(--text-heading);
+  font-weight: 700;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.code-card {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+.code-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e293b;
+  padding: 0.65rem 1rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-bottom: 1px solid #334155;
+}
+.tag-before { background: #7f1d1d; color: #fecaca; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; }
+.tag-after { background: #14532d; color: #bbf7d0; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; }
+.code-card pre {
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.file-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+}
+footer {
+  background-color: var(--secondary);
+  color: #94a3b8;
+  text-align: center;
+  padding: 2.2rem 1rem;
+  font-size: 0.9rem;
+  border-top: 1px solid #334155;
+}
+footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+  
+  <header>
+    <nav>
+      <a href="../index.html" class="nav-brand">Mohannad <span>Abuimeish</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#self-assessment" class="">Self-Assessment</a></li>
+<li><a href="../index.html#code-review" class="">Code Review</a></li>
+<li><a href="software-design.html" class="">Software Design</a></li>
+<li><a href="algorithms.html" class="active">Algorithms</a></li>
+<li><a href="databases.html" class="">Databases</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="sub-hero">
+    <div class="sub-hero-inner">
+      <div class="eyebrow">Milestone Three | CS 300 ABCU Course Advising Program</div>
+      <h1>Enhancement Two: Algorithms &amp; Data Structures</h1>
+      <p>Self-balancing C++20 AVL Tree, CourseGraph DAG (3-color DFS cycle detection &amp; Kahn&#x27;s topological sort), and std::chrono benchmarking (1,277.53x search speedup).</p>
+      <div class="action-bar">
+        
+          <a href="../index.html" class="btn btn-light">&larr; Portfolio Home</a>
+          <a href="../artifacts/algorithms/Mohannad_Abuimeish_CS499_Milestone_Three_Artifacts.zip" class="btn">Download Artifacts (.zip)</a>
+          <a href="../narratives/Mohannad_Abuimeish_CS499_Milestone_Three_Narrative.docx" class="btn">Download Narrative (.docx)</a>
+        
+      </div>
+    </div>
+  </section>
+  <main>
+    
+    <section class="panel">
+      <h2>Before &amp; After Code Comparison (Original vs. Enhanced)</h2>
+      <p>Comparison of the naive CS 300 unbalanced BST using raw <code>Node*</code> pointers versus the enhanced C++20 AVL Tree using <code>std::unique_ptr</code> RAII move semantics and guaranteed <em>O</em>(log <em>n</em>) rotations.</p>
+      <div class="compare-grid">
+        <div class="code-card">
+          <div class="code-card-head">
+            <span>Original: CS-300 Project Two.cpp</span>
+            <span class="tag-before">Before</span>
+          </div>
+          <pre><code>struct Node {
+    Course course;
+    Node* left;
+    Node* right;
+
+    Node(Course c) : course(c), left(nullptr), right(nullptr) {}
+};
+
+// ============================================================
+// Binary Search Tree class
+// Courses are keyed by courseNumber (alphanumeric order).
+// ============================================================
+class BinarySearchTree {
+private:
+    Node* root;
+
+    // Recursive insert helper
+    Node* insert(Node* node, Course course) {
+        if (node == nullptr) {
+            return new Node(course);
+        }
+        if (course.courseNumber &lt; node-&gt;course.courseNumber) {
+            node-&gt;left = insert(node-&gt;left, course);
+        } else if (course.courseNumber &gt; node-&gt;course.courseNumber) {
+            node-&gt;right = insert(node-&gt;right, course);
+        }
+        // Duplicate course numbers are ignored
+        return node;
+    }
+
+    // In-order traversal: visits nodes in ascending key order
+    void inOrder(Node* node) const {
+        if (node == nullptr) return;
+        inOrder(node-&gt;left);
+        cout &lt;&lt; node-&gt;course.courseNumber &lt;&lt; &quot;, &quot; &lt;&lt; node-&gt;course.courseName &lt;&lt; endl;
+        inOrder(node-&gt;right);
+    }
+
+    // Recursive search helper</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-card-head">
+            <span>Enhanced: src/AVLTree.cpp (C++20)</span>
+            <span class="tag-after">After</span>
+          </div>
+          <pre><code>std::unique_ptr&lt;AVLNode&gt; AVLTree::rotateRight(std::unique_ptr&lt;AVLNode&gt; y) {
+    // y is unbalanced parent, x becomes new subtree root
+    std::unique_ptr&lt;AVLNode&gt; x = std::move(y-&gt;left);
+    y-&gt;left = std::move(x-&gt;right);
+
+    // Update heights in bottom-up order
+    y-&gt;updateHeight();
+    x-&gt;right = std::move(y);
+    x-&gt;updateHeight();
+
+    return x;
+}
+
+std::unique_ptr&lt;AVLNode&gt; AVLTree::rotateLeft(std::unique_ptr&lt;AVLNode&gt; x) {
+    // x is unbalanced parent, y becomes new subtree root
+    std::unique_ptr&lt;AVLNode&gt; y = std::move(x-&gt;right);
+    x-&gt;right = std::move(y-&gt;left);
+
+    // Update heights in bottom-up order
+    x-&gt;updateHeight();
+    y-&gt;left = std::move(x);
+    y-&gt;updateHeight();
+
+    return y;
+}
+
+std::unique_ptr&lt;AVLNode&gt; AVLTree::rebalance(std::unique_ptr&lt;AVLNode&gt; node) {
+    if (!node) return nullptr;
+
+    node-&gt;updateHeight();
+    int balance = AVLNode::getBalanceFactor(node);
+
+    // Left-heavy condition (Balance Factor &gt; 1)
+    if (balance &gt; 1) {
+        if (AVLNode::getBalanceFactor(node-&gt;left) &lt; 0) {
+            // Case 3: Left-Right (LR) - Double Rotation</code></pre>
+        </div>
+      </div>
+      <div class="file-links">
+        <a href="https://github.com/BoomBloom/cs499-eportfolio/tree/main/artifacts/algorithms/original" target="_blank" class="btn btn-light">Browse All Original Files</a>
+        <a href="https://github.com/BoomBloom/cs499-eportfolio/tree/main/artifacts/algorithms/enhanced" target="_blank" class="btn">Browse All Enhanced Files</a>
+        <a href="https://github.com/BoomBloom/CS300-ABCU-Advising-Program" target="_blank" class="btn btn-light">Dedicated CS 300 Repo</a>
+      </div>
+    </section>
+    
+    <article class="panel">
+      <h2>1. Artifact Description</h2>
+<p>The artifact selected for the Algorithms and Data Structures enhancement is the <strong>ABCU Advising Assistance Program</strong>, originally developed in <strong>CS 300: Data Structures and Algorithms</strong> in October 2024 (Abuimeish, 2026; SNHU, n.d.). The program was engineered as a command-line software utility designed for academic advisors in the Computer Science department at ABCU to load, organize, search, and display course catalog schedules and prerequisite relationships. In its baseline academic implementation, the application read course records from a comma-separated values (CSV) file, parsed course numbers and titles, and inserted each course record into a binary search tree (BST). The system supported three primary operations: loading the dataset from disk, performing an in-order traversal to print an alphanumerically sorted schedule, and searching for an individual course key to display its title along with its immediate prerequisites.</p>
+<p>In its original CS 300 implementation, the software was constructed as a naive, unbalanced Binary Search Tree that relied on raw C-style pointers (<code>Node*</code>) and manual memory management (<code>new</code> and recursive <code>delete</code> in the destructor). While this baseline satisfied the introductory academic objectives of CS 300, it suffered from severe algorithmic, architectural, and reliability vulnerabilities that render it unsuitable for production environments:</p>
+<ol>
+<li><strong>Catastrophic Algorithmic Degeneration:</strong> The tree lacked any self-balancing mechanism. When loaded with pre-sorted or reverse-sorted academic schedules—a frequent real-world occurrence in institutional catalogs—the tree degenerated into a linear linked list with a tree height of <em>O</em>(<em>n</em>), causing lookup and insertion time complexity to collapse from the expected <em>O</em>(log <em>n</em>) average case to a pathological worst-case of <em>O</em>(<em>n</em>).</li>
+<li><strong>Absence of Memory Safety and RAII:</strong> Memory was managed via raw pointers with manual recursive deallocation. This architecture lacked exception safety, risked dangling pointers upon partial failures, and could trigger catastrophic call-stack exhaustion (stack overflow) during the recursive deallocation of deeply degenerated trees.</li>
+<li><strong>Lack of Prerequisite Validation and Dependency Analysis:</strong> Course prerequisites were treated merely as passive string arrays. The system possessed no graph data structure or algorithmic validation to detect circular prerequisite dependencies (academic deadlocks where Course A requires Course B, and Course B requires Course A) or missing prerequisite course references.</li>
+<li><strong>Absence of Automated Verification and Performance Telemetry:</strong> The original artifact contained zero automated unit tests, invariant assertions, or empirical performance benchmarking tools to quantitatively verify tree balance, rotation correctness, or runtime scaling characteristics.</li>
+</ol>
+<h2>2. Justification of Artifact Inclusion and Detailed Improvements</h2>
+<p>I selected this artifact for inclusion in my professional ePortfolio because mastery of algorithmic principles, self-balancing data structures, and computational trade-off analysis is the definitive hallmark of an accomplished computer science professional (Abuimeish, 2026; Cormen et al., 2022; Knuth, 1998; Sedgewick & Wayne, 2011). Academic course registration and dependency resolution model classic, mission-critical problems encountered across compilers (abstract syntax tree optimization), database index engines (B-trees and AVL/Red-Black indices), task scheduling systems (topological graph execution), and network routing. Transforming an elementary, unbalanced academic tree into a robust, memory-safe, self-balancing system directly demonstrates my ability to design computing solutions that solve complex algorithmic problems while managing critical trade-offs between memory overhead and execution speed.</p>
+<p>To elevate this artifact to an industry-ready computing solution, I implemented four substantive enhancements in accordance with my capstone roadmap established during Module One (Abuimeish, 2026):</p>
+<h3>A. Self-Balancing AVL Tree Implementation (Rotational Mechanics & Guaranteed <em>O</em>(log <em>n</em>) Complexity)</h3>
+<p>In the original BST, inserting pre-sorted records generated a skewed tree with worst-case search complexity of <em>O</em>(<em>n</em>). To guarantee optimal logarithmic performance regardless of input ordering, I refactored the data structure into an <strong>Adelson-Velsky and Landis (AVL) Tree</strong> (Adelson-Velsky & Landis, 1962; Cormen et al., 2022):</p>
+<ol>
+<li><strong>Dynamic Height Tracking:</strong> Every <code>AVLNode</code> maintains an explicit <code>int height</code> attribute, updated in bottom-up order during recursive insertion and deletion unwinding via <code>node-&gt;updateHeight() = 1 + std::max(height(left), height(right))</code>.</li>
+<li><strong>Balance Factor Invariant Enforcement:</strong> The tree dynamically computes the balance factor for each subtree:</li>
+</ol>
+<p><div style="background:#f8fafc;border-left:3px solid #3b82f6;padding:0.65rem 1rem;margin:0.6rem 0;font-weight:600;">Balance Factor (<em>BF</em>) = height(left) &minus; height(right)</div></p>
+<p>The AVL invariant requires that for every node <em>u</em> in the tree, <em>BF</em>(<em>u</em>) &isin; {-1, 0, +1}. When an insertion or deletion causes |<em>BF</em>(<em>u</em>)| &gt; 1, the tree immediately initiates rotational rebalancing.</p>
+<ol>
+<li><strong>The Four Canonical Rotational Subroutines:</strong></li>
+</ol>
+<ul>
+<li><strong>Left-Left (LL) Case (Single Right Rotation):</strong> Triggered when <em>BF</em>(<em>u</em>) &gt; 1 and <em>BF</em>(<em>u</em>.left) &ge; 0. The left child becomes the new subtree root, and the original parent rotates right to become the new right child (<em>O</em>(1) pointer operations).</li>
+<li><strong>Right-Right (RR) Case (Single Left Rotation):</strong> Triggered when <em>BF</em>(<em>u</em>) &lt; -1 and <em>BF</em>(<em>u</em>.right) &le; 0. The right child becomes the new subtree root, and the original parent rotates left to become the new left child (<em>O</em>(1) pointer operations).</li>
+<li><strong>Left-Right (LR) Case (Double Rotation):</strong> Triggered when <em>BF</em>(<em>u</em>) &gt; 1 and <em>BF</em>(<em>u</em>.left) &lt; 0. The left child is first rotated left, transforming the subtree into an LL case, followed by a right rotation on the parent (<em>O</em>(1) pointer operations).</li>
+<li><strong>Right-Left (RL) Case (Double Rotation):</strong> Triggered when <em>BF</em>(<em>u</em>) &lt; -1 and <em>BF</em>(<em>u</em>.right) &gt; 0. The right child is first rotated right, transforming the subtree into an RR case, followed by a left rotation on the parent (<em>O</em>(1) pointer operations).</li>
+</ul>
+<ol>
+<li><strong>Logarithmic Deletion with Cascade Rebalancing:</strong> Unlike naive trees, <code>AVLTree::remove</code> not only performs in-order successor substitution for nodes with two children, but systematically unwinds the recursive call stack to recalculate heights and execute rotations at every unbalanced ancestor level, guaranteeing that the tree remains balanced after deletions.</li>
+<li><strong>Rigorous Invariant Verification:</strong> I engineered <code>AVLTree::validateInvariants()</code>, which performs a complete recursive audit checking that every node satisfies the Binary Search Tree ordering invariant (<em>minKey</em> &lt; <em>key</em> &lt; <em>maxKey</em>), that stored node heights match recomputed child heights, and that no node violates |<em>BF</em>| &le; 1.</li>
+</ol>
+<h3>B. Modern C++ Memory Safety, RAII, and Move Semantics</h3>
+<p>The original CS 300 artifact relied on raw C-style pointers (<code>Node*</code>), which exposed the application to memory leaks, dangling pointers, and stack overflows. I completely eliminated raw pointers by applying modern <strong>C++20 Resource Acquisition Is Initialization (RAII)</strong> principles (Meyers, 2014; Stroustrup, 2018):</p>
+<ol>
+<li><strong>Strict Single Ownership via <code>std::unique_ptr</code>:</strong> All child node links (<code>left</code> and <code>right</code>) and tree roots are managed exclusively through <code>std::unique_ptr&lt;AVLNode&gt;</code>. When a node is detached or the tree is destroyed, modern C++ guarantees immediate, deterministic memory deallocation without manual <code>delete</code> invocations.</li>
+<li><strong>Move Semantics (<code>std::move</code>) During Rotations:</strong> Because <code>std::unique_ptr</code> cannot be copied, tree rotations require precise transfer of unique ownership. In <code>rotateRight</code> and <code>rotateLeft</code>, subtree ownership is passed seamlessly by value using <code>std::move</code>, ensuring zero pointer duplication and zero heap allocation overhead during rebalancing.</li>
+<li><strong>Stack-Safe Iterative Deallocation in Baseline BST:</strong> To enable safe comparative benchmarking on degenerated trees of up to 50,000 nodes, I implemented an iterative tree destruction algorithm in <code>BinarySearchTree::clear()</code> that flattens subtrees via right rotations before detaching, preventing the recursive destruction call stack from exhausting physical memory.</li>
+</ol>
+<h3>C. Directed Acyclic Graph (DAG) Prerequisite Validation & Topological Sort</h3>
+<p>In an academic advising context, course prerequisites form a dependency network that cannot be modeled by trees alone. To elevate the application into an authentic advising system, I engineered the <code>CourseGraph</code> module, modeling the catalog as a <strong>Directed Acyclic Graph (DAG)</strong>:</p>
+<ol>
+<li><strong>Graph Representation:</strong> Course relationships are stored in adjacency lists mapping each course identifier to its required prerequisites (<code>std::unordered_map&lt;std::string, std::vector&lt;std::string&gt;&gt;</code>), alongside reverse adjacency mappings tracking courses that depend upon a given prerequisite.</li>
+<li><strong>Three-Color Depth-First Search (DFS) Cycle Detection:</strong> To prevent circular prerequisite deadlocks (where circular dependencies make graduation impossible), I implemented a recursive DFS algorithm utilizing 3-color vertex marking:</li>
+</ol>
+<ul>
+<li><strong>WHITE:</strong> Unvisited vertex.</li>
+<li><strong>GRAY:</strong> Vertex actively being explored on the current recursion call stack. Encountering a GRAY vertex indicates a directed back-edge, confirming a circular dependency cycle.</li>
+<li><strong>BLACK:</strong> Vertex fully explored with all subtrees verified acyclic.</li>
+</ul>
+<p>When a cycle is detected, the algorithm reconstructs the exact circular dependency path (e.g., <code>CS503 -&gt; CS501 -&gt; CS502 -&gt; CS503</code>) and alerts the advisor to the deadlock.</p>
+<ol>
+<li><strong>Missing Prerequisite Detection:</strong> The graph validator cross-references all declared prerequisites against catalog keys, flagging orphan prerequisites that do not correspond to any offered course.</li>
+<li><strong>Topological Sorting via Kahn's Algorithm:</strong> To assist students and advisors with graduation planning, I implemented Kahn's indegree-based algorithm (<code>CourseGraph::topologicalSort</code>). The algorithm computes the in-degree of every course (number of unsatisfied prerequisites), seeds a queue with foundational courses requiring zero prerequisites, and systematically resolves prerequisites level by level. This generates an optimal, deterministic, term-by-term graduation sequence.</li>
+</ol>
+<h3>D. Empirical Benchmarking Suite & Automated Testing</h3>
+<p>To substantiate theoretical complexity claims with empirical evidence, I engineered a high-precision benchmarking suite utilizing <code>std::chrono::high_resolution_clock</code>:</p>
+<ol>
+<li><strong>Multi-Scale Benchmarking Harness:</strong> The benchmark executes comparative trials between <code>BinarySearchTree</code> and <code>AVLTree</code> across five standard dataset scales (<em>N</em> = 1,000, <em>N</em> = 5,000, <em>N</em> = 10,000, <em>N</em> = 25,000, and <em>N</em> = 50,000) under both sorted (degenerate) and randomized input distributions.</li>
+<li><strong>Comprehensive Metric Collection:</strong> For every trial, the suite measures exact tree heights, insertion duration (&micro;s), search latency over 5,000 random queries (&micro;s), calculated empirical search speedup ratios, and counts of single versus double rotations.</li>
+<li><strong>Automated Unit Test Suite:</strong> I developed a standalone automated test harness (<code>tests/test_suite.cpp</code>) containing 10 comprehensive unit tests covering:</li>
+</ol>
+<ul>
+<li>Basic insertion, retrieval, and duplicate rejection.</li>
+<li>Left-Left (LL), Right-Right (RR), Left-Right (LR), and Right-Left (RL) rotation correctness.</li>
+<li>Sequential insertion of 1,000 elements verifying strict height bounds (<em>h</em> &le; 14) and sorted in-order traversal.</li>
+<li>Leaf, single-child, and two-child node deletions with invariant re-validation.</li>
+<li>Directed graph cycle detection on cyclic vs. acyclic curricula.</li>
+<li>Topological sorting constraint satisfaction.</li>
+<li>RFC-compliant CSV parsing, whitespace trimming, and malformed record handling.</li>
+</ul>
+<p>All 10 unit tests pass with a <strong>100% success rate</strong>.</p>
+<h3>Architectural and Algorithmic Comparison</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Architectural Dimension</th>
+<th>Baseline Implementation (CS 300)</th>
+<th>Enhanced Implementation (CS 499)</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Underlying Data Structure</strong></td>
+<td>Naive, unbalanced Binary Search Tree</td>
+<td>Self-balancing AVL Tree + Prerequisite DAG</td>
+</tr>
+<tr>
+<td><strong>Worst-Case Search Complexity</strong></td>
+<td><em>O</em>(<em>n</em>) (catastrophic linear degradation)</td>
+<td><strong><em>O</em>(log <em>n</em>)</strong> <strong>(strictly guaranteed logarithmic)</strong></td>
+</tr>
+<tr>
+<td><strong>Worst-Case Insert Complexity</strong></td>
+<td><em>O</em>(<em>n</em>) (linear degradation on sorted input)</td>
+<td><strong><em>O</em>(log <em>n</em>)</strong> <strong>(strictly guaranteed logarithmic)</strong></td>
+</tr>
+<tr>
+<td><strong>Worst-Case Delete Complexity</strong></td>
+<td><em>O</em>(<em>n</em>) without balancing</td>
+<td><strong><em>O</em>(log <em>n</em>)</strong> <strong>with cascade rebalancing</strong></td>
+</tr>
+<tr>
+<td><strong>Degenerate Tree Height (<em>N</em> = 50K)</strong></td>
+<td><strong>50,000</strong> (linear chain; stack overflow risk)</td>
+<td><strong>16</strong> (&le; 1.44 log<sub>2</sub>(<em>N</em> + 2) &minus; 0.328)</td>
+</tr>
+<tr>
+<td><strong>Empirical Search Speedup (<em>N</em> = 50K)</strong></td>
+<td>Baseline (1,229,040.4 &micro;s)</td>
+<td><strong>962.0 &micro;s (1,277.53x faster)</strong></td>
+</tr>
+<tr>
+<td><strong>Memory Ownership & Safety</strong></td>
+<td>Raw C-style pointers (<code>Node*</code>), manual <code>delete</code></td>
+<td>Modern C++20 <code>std::unique_ptr</code> + RAII + move semantics</td>
+</tr>
+<tr>
+<td><strong>Prerequisite Modeling</strong></td>
+<td>Passive string vectors; no graph structure</td>
+<td>Directed Acyclic Graph (DAG) with adjacency lists</td>
+</tr>
+<tr>
+<td><strong>Dependency Validation</strong></td>
+<td>None; silent failure on circularities</td>
+<td>3-Color DFS cycle detection + missing key auditing</td>
+</tr>
+<tr>
+<td><strong>Degree Planning Algorithm</strong></td>
+<td>None</td>
+<td>Kahn's Topological Sort for graduation sequence</td>
+</tr>
+<tr>
+<td><strong>Automated Testing & Invariants</strong></td>
+<td>0 unit tests; no automated validation</td>
+<td>10 comprehensive unit tests (<strong>100% pass rate</strong>) + invariant auditor</td>
+</tr>
+<tr>
+<td><strong>Build & Toolchain Infrastructure</strong></td>
+<td>Single manual compile command (<code>g++</code>)</td>
+<td>Production <code>Makefile</code> (<code>all</code>, <code>test</code>, <code>benchmark</code>, <code>clean</code>)</td>
+</tr>
+</tbody></table></div>
+<h2>3. Alignment with Course Outcomes and Outcome-Coverage Updates</h2>
+<p>Through these comprehensive algorithms and data structures enhancements, I have fully satisfied and demonstrated the program outcomes established during Module One (Abuimeish, 2026; SNHU, n.d.):</p>
+<h3>Course Outcome 3 (<em>Design and evaluate computing solutions that solve a given problem using algorithmic principles and computer science practices and standards appropriate to its solution, while managing the trade-offs involved in design choices (data structures and algorithms)</em>)</h3>
+<p>This enhancement directly embodies Course Outcome 3 by confronting, analyzing, and resolving the fundamental trade-offs between naive and self-balancing tree architectures:</p>
+<ul>
+<li><strong>The Memory Overhead Trade-off:</strong> Upgrading <code>Node</code> to <code>AVLNode</code> introduces an explicit <code>int height</code> attribute (4 bytes per node, or 8 bytes with 64-bit word alignment). For a catalog of 50,000 nodes, this incurs approximately 400 KB of additional heap overhead. However, this modest <em>O</em>(<em>n</em>) memory cost provides the exact mathematical telemetry necessary to bound tree height to 1.44 log<sub>2</sub> <em>n</em>. In exchange for 4 bytes per node, the maximum search depth collapses from 50,000 down to 16, eliminating call-stack exhaustion and reducing memory access cycles by over 99.9%.</li>
+<li><strong>The Computational Rebalancing Trade-off:</strong> Maintaining AVL balance incurs a small computational cost during insertions and deletions: heights must be recalculated, balance factors checked, and rotations executed (<em>O</em>(1) pointer assignments per rotation; at most two rotations for insert, at most <em>O</em>(log <em>n</em>) rotations for delete). In our empirical benchmarks on randomized inputs, AVL insertions took 13,856 &micro;s compared to 8,180 &micro;s for naive BST insertions due to rotation bookkeeping. However, on pre-sorted input, the naive BST required 2,544,588 &micro;s (2.54 seconds) to insert 50,000 nodes, whereas the AVL Tree required only 8,901 &micro;s (0.0089 seconds)—<strong>a 285x insertion speedup</strong>. More crucially, search workloads on the balanced tree executed in 962 &micro;s versus 1,229,040 &micro;s on the naive BST, delivering a <strong>1,277.5x empirical speedup</strong>. Because advising systems are read-heavy databases queried thousands of times per day, trading minor rotational insertion overhead for massive, guaranteed logarithmic query throughput represents an optimal, industry-standard engineering decision.</li>
+</ul>
+<h3>Course Outcome 4 (<em>Demonstrate an ability to use well-founded and innovative techniques, skills, and tools in computing practices for the purpose of implementing computer solutions that deliver value and accomplish industry-specific goals</em>)</h3>
+<p>I fulfilled Course Outcome 4 by transitioning the legacy C++ codebase into a modern, modular, production-grade C++20 application:</p>
+<ul>
+<li><strong>Modern Memory Management:</strong> By adopting <code>std::unique_ptr</code> and move semantics, the codebase complies with modern industry standards (C++ Core Guidelines and ISO/IEC 14882:2020), guaranteeing leak-free lifecycle management without the cognitive or runtime burden of manual pointer tracking.</li>
+<li><strong>Graph Algorithms in Industry Practice:</strong> Applying Kahn's algorithm for topological sorting and 3-color DFS for cycle detection solves real-world workflow automation problems encountered in package dependency managers (e.g., npm, apt), build automation tools (e.g., Make, CMake), and academic degree auditing systems.</li>
+<li><strong>Professional Tooling & Automation:</strong> The project is organized into professional header/source modular boundaries, automated under a multi-target <code>Makefile</code> supporting optimized compilation (<code>-O3 -Wall -Wextra -pedantic</code>), automated regression testing (<code>make test</code>), and automated empirical performance profiling (<code>make benchmark</code>).</li>
+</ul>
+<h3>Course Outcome 5 (<em>Develop a security mindset that anticipates adversarial exploits in software architecture and designs to expose potential vulnerabilities, mitigate design flaws, and ensure privacy and enhanced security of data and resources</em>)</h3>
+<p>I integrated a proactive security mindset across memory architecture and algorithmic resilience:</p>
+<ul>
+<li><strong>Mitigating Algorithmic Complexity Attacks (Denial of Service):</strong> In an unbalanced BST, an adversary with knowledge of internal structures can craft input payloads (such as ascending, descending, or zig-zag keyed records) that trigger worst-case <em>O</em>(<em>n</em>) behavior. In web or cloud services, this Algorithmic Complexity Attack consumes excessive CPU cycles, causing service exhaustion and denial of service (Cormen et al., 2022). By implementing AVL self-balancing, tree height is strictly constrained to <em>O</em>(log <em>n</em>) regardless of adversarial input sequencing, effectively neutralizing algorithmic DoS vectors.</li>
+<li><strong>Eliminating Memory Corruption Exploits:</strong> Legacy C++ pointer manipulation (<code>Node*</code>) is notorious for memory corruption vulnerabilities, including buffer overflows, dangling pointers, double-free vulnerabilities, and use-after-free exploits. Replacing raw pointers with <code>std::unique_ptr</code> guarantees that each node has exactly one owning pointer; when ownership is transferred during rotations, <code>std::move</code> invalidates the source, preventing pointer aliasing and memory corruption.</li>
+<li><strong>Defensive Input Parsing & Cycle Guarding:</strong> The CSV parsing engine validates tokens, strips leading/trailing control characters, rejects malformed lines, and flags duplicate keys. Furthermore, prerequisite cycle detection guards downstream systems against infinite recursion loops and fatal call-stack crashes.</li>
+</ul>
+<h3>Outcome-Coverage Plan Evaluation & Updates</h3>
+<p>In evaluating my progress against the capstone roadmap established in Module One (Abuimeish, 2026):</p>
+<ul>
+<li><strong>Category One (Software Design and Engineering):</strong> Completed, submitted as Milestone Two, and fully incorporated into my ePortfolio with commendations.</li>
+<li><strong>Category Two (Algorithms and Data Structures):</strong> Completed in Milestone Three. The refactoring of the naive BST into a self-balancing AVL Tree, integration of C++20 smart pointers, implementation of DAG prerequisite cycle detection and topological sorting, and empirical chrono benchmarking fully satisfy all planned competencies for Course Outcomes 3, 4, and 5.</li>
+<li><strong>Category Three (Databases):</strong> On schedule for Module Six (Milestone Four). I will enhance the CS 340 Grazioso Salvare MongoDB service by replacing hardcoded credentials with environment variables, adding JWT authentication, creating compound B-tree indexes, and engineering server-side aggregation pipelines.</li>
+</ul>
+<p>No alterations or deviations from my original outcome-coverage roadmap are required.</p>
+<h2>4. Reflection on the Engineering Process and Technical Challenges</h2>
+<p>The process of redesigning, refactoring, and optimizing this artifact provided deep insights into the mathematical mechanics of tree self-balancing, pointer ownership semantics, and empirical performance analysis (Abuimeish, 2026; SNHU, n.d.). In my undergraduate coursework, data structures were often explored in isolation through theoretical pseudocode. Rebuilding a complete system in modern C++20 required bridging theory with practical implementation constraints, reinforcing that algorithmic elegance must always be paired with defensive memory safety and robust error handling.</p>
+<p>During the enhancement process, I encountered and overcame four significant technical challenges:</p>
+<h3>Challenge 1: Smart Pointer Ownership Transfer During Rotations</h3>
+<p>The most complex implementation hurdle was executing AVL tree rotations using <code>std::unique_ptr</code>. In traditional C-style implementations, tree rotations simply reassign raw pointer addresses (<code>Node* temp = y-&gt;left; y-&gt;left = temp-&gt;right; temp-&gt;right = y;</code>). However, <code>std::unique_ptr</code> enforces strict single ownership and cannot be copied. Attempting naive pointer assignment either fails to compile or causes premature deallocation of entire subtrees when an owning pointer goes out of scope.</p>
+<p><strong>Resolution:</strong> I designed the rotation subroutines to take the root of the unbalanced subtree by value as a <code>std::unique_ptr&lt;AVLNode&gt; y</code>. Inside <code>rotateRight</code>, I explicitly moved <code>y-&gt;left</code> into a new unique pointer <code>x</code>, moved <code>x-&gt;right</code> into <code>y-&gt;left</code>, updated heights in strict bottom-up order, moved <code>y</code> into <code>x-&gt;right</code>, and returned <code>x</code> as the new subtree root. Applying this exact move-construction protocol across <code>rotateLeft</code>, <code>rotateRight</code>, and double rotations maintained unbroken ownership chains and eliminated memory leaks without introducing heap allocation overhead.</p>
+<h3>Challenge 2: Multi-Level Cascade Rebalancing During AVL Deletion</h3>
+<p>While AVL insertion triggers at most two rotations (one single or one double rotation) to restore balance, node deletion can alter subtree heights throughout the tree, potentially requiring rebalancing rotations at every ancestor level up to the root.</p>
+<p><strong>Resolution:</strong> I resolved this by decoupling the rebalancing logic into a dedicated private helper: <code>AVLTree::rebalance(std::unique_ptr&lt;AVLNode&gt; node)</code>. In <code>AVLTree::removeHelper</code>, when deleting a node with two children, the algorithm finds the in-order successor (minimum node in the right subtree), copies its course entity, and recursively deletes the successor from the right subtree. As the recursive call stack unwinds back to the tree root, each ancestor node automatically executes <code>rebalance()</code>, recalculating its height and triggering Left-Left, Right-Right, Left-Right, or Right-Left rotations as needed.</p>
+<h3>Challenge 3: Circular Prerequisite Deadlock Detection in Dependency Graphs</h3>
+<p>Modeling course prerequisites as a graph introduced the challenge of distinguishing between benign shared prerequisites (cross-edges where two advanced courses both require CS100) and dangerous circular dependencies (directed back-edges where Course A requires Course B, which requires Course A). A simple visited boolean flag incorrectly identifies benign shared prerequisites as cycles.</p>
+<p><strong>Resolution:</strong> I implemented a formal 3-color DFS traversal (<code>CourseGraph::detectCycleDfs</code>). Unvisited nodes are marked <code>WHITE</code>. When a node is entered, it is marked <code>GRAY</code> and added to an active recursion path vector. When all branches from a node are explored, it is marked <code>BLACK</code>. If the search encounters a neighbor that is already marked <code>GRAY</code>, the algorithm has definitively detected a back-edge within the active exploration branch, proving the existence of a circular dependency. The algorithm then slices the recursion path vector to output the exact cycle path for academic advisors.</p>
+<h3>Challenge 4: Call-Stack Safety During Degenerate BST Benchmarking</h3>
+<p>In constructing the empirical benchmarking harness, testing the baseline naive BST with 50,000 pre-sorted records generated a tree with a height of 50,000. When the benchmark completed and the <code>BinarySearchTree</code> instance went out of scope, the default recursive destructor attempted to unwind 50,000 nested <code>std::unique_ptr</code> destructions on the system stack, triggering a fatal <code>EXC_BAD_ACCESS</code> segmentation fault due to call-stack exhaustion.</p>
+<p><strong>Resolution:</strong> To ensure stack safety during large-scale benchmarking, I engineered an iterative tree deallocation routine in <code>BinarySearchTree::clear()</code>. The routine loops while the root pointer exists: if a left child exists, it performs a right rotation to shift the left child to the root; if no left child exists, it detaches and moves <code>root-&gt;right</code> into <code>root</code>. This flattens the tree iteratively in <em>O</em>(<em>n</em>) time, ensuring that even a 50,000-deep degenerated tree deallocates safely within a single stack frame.</p>
+<p>Overcoming these technical challenges deepened my mastery of advanced algorithms, strengthened my intuition for systems programming in modern C++, and solidified my ability to communicate complex data structure trade-offs with empirical rigor.</p>
+<h2>5. References</h2>
+<ul>
+<li>Abuimeish, M. (2026). <em>CS 499 Module One assignment: ePortfolio enhancement plan</em>. Southern New Hampshire University. https://boombloom.github.io/cs499-eportfolio/</li>
+<li>Adelson-Velsky, G. M., & Landis, E. M. (1962). An algorithm for the organization of information. <em>Proceedings of the USSR Academy of Sciences</em>, 146(2), 263–266.</li>
+<li>Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2022). <em>Introduction to algorithms</em> (4th ed.). MIT Press.</li>
+<li>Knuth, D. E. (1998). <em>The art of computer programming: Vol. 3. Sorting and searching</em> (2nd ed.). Addison-Wesley Professional.</li>
+<li>Meyers, S. (2014). <em>Effective modern C++: 42 specific ways to improve your use of C++11 and C++14</em>. O'Reilly Media.</li>
+<li>Sedgewick, R., & Wayne, K. (2011). <em>Algorithms</em> (4th ed.). Addison-Wesley Professional.</li>
+<li>Southern New Hampshire University. (n.d.). <em>CS 499 Milestone Three guidelines and rubric: Enhancement two: Algorithms and data structure</em> [Course document]. Brightspace.</li>
+<li>Stroustrup, B. (2018). <em>A tour of C++</em> (2nd ed.). Addison-Wesley Professional.</li>
+</ul>
+    </article>
+  </main>
+  <footer>
+    <p>&copy; 2026 Mohannad Abuimeish. All rights reserved. | <a href="../index.html">Back to ePortfolio Home</a></p>
+    <p>CS 499: Computer Science Capstone | Southern New Hampshire University</p>
+  </footer>
+</body>
+</html>

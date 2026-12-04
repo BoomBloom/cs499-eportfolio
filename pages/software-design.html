@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enhancement One: Software Design &amp; Engineering | Mohannad Abuimeish ePortfolio</title>
+  <style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #3b82f6;
+  --secondary: #0f172a;
+  --accent: #0ea5e9;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #334155;
+  --text-heading: #0f172a;
+  --border: #e2e8f0;
+  --tag-bg: #eff6ff;
+  --tag-text: #1d4ed8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  color: var(--text);
+  background-color: var(--bg);
+}
+header {
+  background-color: var(--secondary);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+}
+nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.nav-brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+.nav-brand span { color: var(--accent); }
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.nav-links a:hover, .nav-links a.active { color: #fff; }
+.sub-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #fff;
+  padding: 3rem 2rem;
+}
+.sub-hero-inner { max-width: 1100px; margin: 0 auto; }
+.sub-hero .eyebrow {
+  color: #7dd3fc;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.5rem;
+}
+.sub-hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.6rem; }
+.sub-hero p { color: #cbd5e1; max-width: 780px; font-size: 1.05rem; }
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+}
+.btn {
+  display: inline-block;
+  background-color: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.55rem 1.05rem;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.88rem;
+  border: 1px solid rgba(255,255,255,0.18);
+  transition: background-color 0.2s;
+}
+.btn:hover { background-color: var(--primary-light); }
+.btn-light {
+  background-color: #ffffff;
+  color: var(--secondary);
+  border: 1px solid #cbd5e1;
+}
+.btn-light:hover { background-color: #e2e8f0; }
+main {
+  max-width: 1100px;
+  margin: 2.5rem auto 4rem auto;
+  padding: 0 1.5rem;
+}
+.panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.2rem;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  margin-bottom: 2.25rem;
+}
+.panel h2 {
+  font-size: 1.55rem;
+  color: var(--text-heading);
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0.5rem;
+  margin: 1.75rem 0 1rem 0;
+}
+.panel h2:first-child { margin-top: 0; }
+.panel h3 {
+  font-size: 1.18rem;
+  color: var(--primary);
+  margin: 1.35rem 0 0.55rem 0;
+}
+.panel p { margin-bottom: 0.9rem; color: #334155; }
+.panel ul, .panel ol { margin: 0.5rem 0 1rem 1.5rem; }
+.panel li { margin-bottom: 0.45rem; }
+.panel code {
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 0.12rem 0.38rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #f1f5f9;
+  color: var(--text-heading);
+  font-weight: 700;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.code-card {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+.code-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e293b;
+  padding: 0.65rem 1rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-bottom: 1px solid #334155;
+}
+.tag-before { background: #7f1d1d; color: #fecaca; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; }
+.tag-after { background: #14532d; color: #bbf7d0; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; }
+.code-card pre {
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.file-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+}
+footer {
+  background-color: var(--secondary);
+  color: #94a3b8;
+  text-align: center;
+  padding: 2.2rem 1rem;
+  font-size: 0.9rem;
+  border-top: 1px solid #334155;
+}
+footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+  
+  <header>
+    <nav>
+      <a href="../index.html" class="nav-brand">Mohannad <span>Abuimeish</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#self-assessment" class="">Self-Assessment</a></li>
+<li><a href="../index.html#code-review" class="">Code Review</a></li>
+<li><a href="software-design.html" class="active">Software Design</a></li>
+<li><a href="algorithms.html" class="">Algorithms</a></li>
+<li><a href="databases.html" class="">Databases</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="sub-hero">
+    <div class="sub-hero-inner">
+      <div class="eyebrow">Milestone Two | CS 320 Grand Strand Systems Contact Service</div>
+      <h1>Enhancement One: Software Design &amp; Engineering</h1>
+      <p>Decoupled Controller-Service-Repository architecture, GoF Builder immutability, ConcurrentHashMap thread safety, and 77 JUnit 5/Mockito tests (93% JaCoCo coverage).</p>
+      <div class="action-bar">
+        
+          <a href="../index.html" class="btn btn-light">&larr; Portfolio Home</a>
+          <a href="../artifacts/software-design/Mohannad_Abuimeish_CS499_Milestone_Two_Artifacts.zip" class="btn">Download Artifacts (.zip)</a>
+          <a href="../narratives/Mohannad_Abuimeish_CS499_Milestone_Two_Narrative.docx" class="btn">Download Narrative (.docx)</a>
+        
+      </div>
+    </div>
+  </section>
+  <main>
+    
+    <section class="panel">
+      <h2>Before &amp; After Code Comparison (Original vs. Enhanced)</h2>
+      <p>Side-by-side comparison showing the transition from mutable setters in CS 320 to an immutable Java 17 domain entity with the GoF Builder pattern and <code>toBuilder()</code> copy-mutation workflow.</p>
+      <div class="compare-grid">
+        <div class="code-card">
+          <div class="code-card-head">
+            <span>Original: Contact.java (CS 320)</span>
+            <span class="tag-before">Before</span>
+          </div>
+          <pre><code>package contact;
+
+public class Contact {
+    private final String contactId;
+    private String firstName;
+    private String lastName;
+    private String phone;
+    private String address;
+
+    public Contact(String contactId, String firstName, String lastName, String phone, String address) {
+        if (contactId == null || contactId.length() &gt; 10) {
+            throw new IllegalArgumentException(&quot;Invalid contact ID&quot;);
+        }
+        this.contactId = contactId;
+        setFirstName(firstName);
+        setLastName(lastName);
+        setPhone(phone);
+        setAddress(address);
+    }
+
+    public String getContactId() {
+        return contactId;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        if (firstName == null || firstName.length() &gt; 10) {
+            throw new IllegalArgumentException(&quot;Invalid first name&quot;);
+        }
+        this.firstName = firstName;
+    }
+</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-card-head">
+            <span>Enhanced: Contact.java (CS 499)</span>
+            <span class="tag-after">After</span>
+          </div>
+          <pre><code>public final class Contact {
+
+    private static final Pattern PHONE_PATTERN = Pattern.compile(&quot;^\\d{10}$&quot;);
+    private static final int MAX_ID_LENGTH = 10;
+    private static final int MAX_NAME_LENGTH = 10;
+    private static final int MAX_ADDRESS_LENGTH = 30;
+
+    private final String contactId;
+    private final String firstName;
+    private final String lastName;
+    private final String phone;
+    private final String address;
+
+    /**
+     * Package-private constructor invoked exclusively by the Builder.
+     *
+     * @param builder the builder containing validated contact fields
+     */
+    Contact(Builder builder) {
+        this.contactId = builder.contactId;
+        this.firstName = builder.firstName;
+        this.lastName = builder.lastName;
+        this.phone = builder.phone;
+        this.address = builder.address;
+    }
+
+    /**
+     * Returns a new Builder instance for creating a Contact.
+     *
+     * @return a fresh {@link Builder}
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * Creates a new Builder pre-populated with the state of this Contact instance.
+     * &lt;p&gt;
+     * This provides the &quot;copy-builder&quot; mutation workflow, allowing callers to produce
+     * an updated immutable Contact while strictly preventing external state tampering
+     * and maintaining the immutability of the {@code contactId}.
+     * &lt;/p&gt;
+     *
+     * @return a {@link Builder} initialized with this Contact&#x27;s properties
+     */
+    public Builder toBuilder() {
+        return new Builder()
+                .contactId(this.contactId)
+                .firstName(this.firstName)
+                .lastName(this.lastName)
+                .phone(this.phone)
+                .address(this.address);
+    }</code></pre>
+        </div>
+      </div>
+      <div class="file-links">
+        <a href="https://github.com/BoomBloom/cs499-eportfolio/tree/main/artifacts/software-design/original" target="_blank" class="btn btn-light">Browse All Original Files</a>
+        <a href="https://github.com/BoomBloom/cs499-eportfolio/tree/main/artifacts/software-design/enhanced" target="_blank" class="btn">Browse All Enhanced Files</a>
+        <a href="https://github.com/BoomBloom/CS320-final-project" target="_blank" class="btn btn-light">Dedicated CS 320 Repo</a>
+      </div>
+    </section>
+    
+    <article class="panel">
+      <h2>1. Artifact Description</h2>
+<p>The artifact selected for the Software Design and Engineering enhancement is the <strong>Contact, Task, and Appointment Service Application</strong>, originally developed in <strong>CS 320: Software Testing, Automation, and Quality Assurance</strong> in October 2024 (Abuimeish, 2026; SNHU, n.d.). The software was engineered as a core backend domain module responsible for managing contact records, tasks, and calendar appointments for Grand Strand Systems. In its baseline implementation, each contact entity maintained five core attributes: a unique ten-character alphanumeric contact identification number, a first name up to ten characters, a last name up to ten characters, a ten-digit numeric phone number, and a physical mailing address up to thirty characters in length.</p>
+<p>In its original academic form, the application managed these entities entirely in memory using a monolithic service class that directly operated on primitive, non-thread-safe Java collections (specifically <code>java.util.HashMap</code> and <code>ArrayList</code>). The code was backed by a foundational suite of JUnit 4 unit tests verifying basic entity instantiation and rudimentary CRUD execution. While the artifact succeeded in satisfying the baseline academic specifications of CS 320, it exhibited fundamental architectural and design limitations that fall far short of modern enterprise software engineering standards: tight structural coupling between business logic and internal storage mechanisms, public setter methods that exposed domain objects to dangerous mutable state transitions, lack of a structured domain exception hierarchy, and a brittle test suite lacking mock test doubles or test isolation.</p>
+<h2>2. Justification of Artifact Inclusion and Detailed Improvements</h2>
+<p>I selected this artifact for inclusion in my professional ePortfolio because contact and entity lifecycle management represents a fundamental, ubiquitous challenge across commercial backend systems, enterprise customer relationship management (CRM) platforms, and distributed microservices (Abuimeish, 2026; Bloch, 2018; Gamma et al., 1994). Demonstrating the ability to transform a monolithic, tightly coupled procedural script into an extensible, thread-safe, and defensively protected multi-tier service directly highlights the core competencies expected of an enterprise software engineer.</p>
+<p>To elevate this artifact to an industry-ready computing solution, I implemented four substantive enhancements in accordance with my capstone roadmap established during Module One (Abuimeish, 2026):</p>
+<h3>A. Architectural Decoupling (Controller-Service-Repository Multi-Tier Pattern)</h3>
+<p>In the baseline artifact, <code>ContactService</code> directly instantiated and manipulated a private <code>HashMap&lt;String, Contact&gt;</code>, violating the Single Responsibility Principle (SRP) and the Dependency Inversion Principle (DIP). To resolve this architectural flaw, I decoupled the system into a professional, layered multi-tier architecture:</p>
+<ol>
+<li><strong>Repository Abstraction:</strong> I introduced a dedicated <code>ContactRepository</code> interface defining clean persistence contracts (<code>save</code>, <code>findById</code>, <code>findAll</code>, <code>deleteById</code>, <code>existsById</code>, <code>count</code>, and <code>clear</code>).</li>
+<li><strong>Thread-Safe Concurrency:</strong> I engineered a thread-safe, non-blocking repository implementation (<code>ConcurrentMapContactRepository</code>) backed by <code>java.util.concurrent.ConcurrentHashMap</code>.</li>
+<li><strong>Dependency Injection:</strong> At the service layer, <code>ContactService</code> now receives its repository via constructor dependency injection, entirely isolating business rules from underlying data access mechanics.</li>
+<li><strong>Presentation & API Boundary:</strong> I established a presentation/transport boundary by creating <code>ContactController</code> along with decoupled Data Transfer Objects (<code>ContactRequestDTO</code> and <code>ContactResponseDTO</code>) and a standardized <code>ApiResponse&lt;T&gt;</code> envelope, ensuring internal domain structures are never leaked directly to external API consumers.</li>
+</ol>
+<h3>B. Gang of Four (GoF) Builder Creational Pattern and Defensive Invariant Enforcement</h3>
+<p>The original <code>Contact</code> entity relied on a telescoping constructor and mutable public setters, creating substantial risks of inconsistent object states and concurrent race condition vulnerabilities. I resolved this by applying the Gang of Four (GoF) Builder design pattern (Gamma et al., 1994; Bloch, 2018):</p>
+<ul>
+<li>All entity instance variables (<code>contactId</code>, <code>firstName</code>, <code>lastName</code>, <code>phone</code>, <code>address</code>) are declared <code>private final</code>.</li>
+<li>The primary constructor was made package-private, forcing all object instantiations to pass through a static nested <code>Contact.Builder</code>.</li>
+<li>Within this builder, I embedded comprehensive fail-fast defensive validation rules that enforce null and blank checks, string boundary length constraints, and strict regular expression pattern matching (<code>phone.matches(&quot;^\\d{10}$&quot;)</code>). These guards ensure that no <code>Contact</code> object can ever exist in an invalid, incomplete, or corrupted state.</li>
+</ul>
+<h3>C. Object Immutability and the Copy-Builder ('toBuilder') Mutation Workflow</h3>
+<p>A critical engineering challenge in domain modeling is supporting entity field updates (such as updating a contact's phone number or address) without violating object immutability or re-introducing mutable setters. In traditional procedural systems, developers invoke setters, which breaks thread safety and invites race conditions in multi-threaded enterprise environments.</p>
+<p>To overcome this, I engineered a <code>toBuilder()</code> copy-builder mutation workflow within <code>Contact</code>. This method extracts the current entity state into a pre-populated builder, permits field-specific modifications subject to immediate validation, and produces a brand-new immutable <code>Contact</code> instance while strictly enforcing the immutability of the unique <code>contactId</code>. The service layer persists this newly produced instance, preserving complete thread safety and deterministic object state.</p>
+<h3>D. Modern Automated Testing Suite (JUnit 5, Mockito, and Concurrency Verification)</h3>
+<p>I modernized the automated testing infrastructure from legacy JUnit 4 to <strong>JUnit 5 (Jupiter)</strong>, integrating <strong>Mockito 5</strong> for mock isolation and <strong>AssertJ</strong> for fluent, expressive assertions:</p>
+<ul>
+<li><strong>Boundary Value Analysis:</strong> In <code>ContactTest</code>, I authored extensive parameterized test cases (<code>@ParameterizedTest</code> with <code>@ValueSource</code> and <code>@NullAndEmptySource</code>) to rigorously evaluate equivalence partitions and boundary value analysis (e.g., verifying that names at exactly 10 characters succeed while 11 characters fail, and verifying malformed phone numbers with letters or symbols are rejected).</li>
+<li><strong>Mock Isolation:</strong> In <code>ContactServiceTest</code>, I utilized Mockito test doubles (<code>@Mock</code>, <code>@InjectMocks</code>, <code>ArgumentCaptor&lt;Contact&gt;</code>) to verify service business behaviors, exception propagation, and repository interactions in complete isolation from storage mechanics.</li>
+<li><strong>Concurrency Stress Testing:</strong> In <code>ConcurrentMapContactRepositoryTest</code>, I implemented multi-threaded stress tests utilizing <code>java.util.concurrent.ExecutorService</code> and <code>CountDownLatch</code>, firing 30 concurrent worker threads executing 600 simultaneous read/write cycles to empirically prove that the system operates without data races, deadlocks, or <code>ConcurrentModificationException</code>.</li>
+<li><strong>Coverage Verification:</strong> Across the entire enhanced project, 77 automated test cases pass with a <strong>100% success rate</strong>, achieving <strong>93% instruction coverage</strong>, <strong>90% branch coverage</strong>, and <strong>100% service layer coverage</strong> as verified by JaCoCo.</li>
+</ul>
+<h3>Architectural and Engineering Comparison</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Architectural Dimension</th>
+<th>Baseline Implementation (CS 320)</th>
+<th>Enhanced Implementation (CS 499)</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Layered Architecture</strong></td>
+<td>Monolithic, tightly coupled single class</td>
+<td>Decoupled Controller-Service-Repository multi-tier</td>
+</tr>
+<tr>
+<td><strong>Object Mutability</strong></td>
+<td>Mutable state exposed via public setters</td>
+<td>100% Immutable with <code>private final</code> fields</td>
+</tr>
+<tr>
+<td><strong>Creational Pattern</strong></td>
+<td>Telescoping constructor with raw checks</td>
+<td>GoF Fluent Builder with fail-fast defensive validation</td>
+</tr>
+<tr>
+<td><strong>Field Mutation Strategy</strong></td>
+<td>Direct in-place setter invocation</td>
+<td>Copy-builder <code>toBuilder()</code> returning new immutable instance</td>
+</tr>
+<tr>
+<td><strong>Data Persistence Layer</strong></td>
+<td>Non-thread-safe raw <code>java.util.HashMap</code></td>
+<td><code>ContactRepository</code> interface + <code>ConcurrentHashMap</code></td>
+</tr>
+<tr>
+<td><strong>Exception Architecture</strong></td>
+<td>Generic <code>IllegalArgumentException</code></td>
+<td>Structured hierarchy (<code>ValidationException</code>, <code>DuplicateContactException</code>, etc.)</td>
+</tr>
+<tr>
+<td><strong>Testing Framework & Tools</strong></td>
+<td>Legacy JUnit 4 without test doubles</td>
+<td>JUnit 5 Jupiter, Mockito 5, AssertJ, and JaCoCo</td>
+</tr>
+<tr>
+<td><strong>Automated Test Scope</strong></td>
+<td>14 basic tests (~75% statement coverage)</td>
+<td>77 comprehensive tests (<strong>93% instruction coverage</strong>, <strong>100% service</strong>)</td>
+</tr>
+</tbody></table></div>
+<h2>3. Alignment with Course Outcomes and Outcome-Coverage Updates</h2>
+<p>Through these comprehensive software design and engineering enhancements, I successfully met and demonstrated the course outcomes planned during Module One (Abuimeish, 2026; SNHU, n.d.):</p>
+<ul>
+<li>**Course Outcome 1 (<em>Employ strategies for building collaborative environments that enable diverse audiences to support organizational decision making in the field of computer science</em>):**</li>
+</ul>
+<p>I fulfilled this outcome by establishing standard enterprise code organization conforming to Maven project conventions, authoring comprehensive Javadoc documentation across all interfaces, classes, and methods—documenting preconditions, postconditions, and architectural design rationale—and delivering clear, atomic Git commit messages across the project repository (<code>github.com/BoomBloom/CS320-final-project</code>). By providing clean API contracts and architectural diagrams in the project documentation, I ensured that future cross-functional engineering teams, QA automation engineers, and technical leadership can seamlessly audit, maintain, and extend the system without ambiguity.</p>
+<ul>
+<li>**Course Outcome 4 (<em>Demonstrate an ability to use well-founded and innovative techniques, skills, and tools in computing practices for the purpose of implementing computer solutions that deliver value and accomplish industry-specific goals</em>):**</li>
+</ul>
+<p>By replacing procedural collections with an enterprise-grade Controller-Service-Repository multi-tier architecture, incorporating Gang of Four creational patterns (Builder), implementing thread-safe non-blocking concurrency mechanisms, and adopting modern testing frameworks (JUnit 5, Mockito, AssertJ, and JaCoCo), I demonstrated practical mastery of professional Java software engineering standards. These architectural patterns deliver commercial value by eliminating technical debt, preventing production data corruption, and enabling horizontal scaling in distributed environments.</p>
+<ul>
+<li>**Course Outcome 5 (<em>Develop a security mindset that anticipates adversarial exploits in software architecture and designs to expose potential vulnerabilities, mitigate design flaws, and ensure privacy and enhanced security of data and resources</em>):**</li>
+</ul>
+<p>I embodied a proactive security posture by engineering defensive fail-fast input validation routines that protect the system against malformed or malicious data injection. Enforcing strict object immutability and eliminating public setters eliminates concurrent state-tampering vulnerabilities and time-of-check to time-of-use (TOCTOU) race condition exploits. Furthermore, the centralized exception handling and DTO abstraction prevent internal memory addresses and implementation details from leaking to external callers, while phone masking in <code>toString()</code> safeguards sensitive user contact information from unintentional log exposure.</p>
+<h3>Outcome-Coverage Plan Evaluation & Updates</h3>
+<p>In evaluating my progress against the capstone roadmap established in Module One, I have fully satisfied all planned milestones for Category One (Software Design and Engineering). No modifications or structural changes to my outcome-coverage plan are required. My progress remains precisely aligned with the capstone schedule as I prepare for Module Three and Module Four, where I will demonstrate Course Outcome 3 (algorithmic principles and complexity trade-offs) through the optimization of an unbalanced Binary Search Tree into a memory-safe C++20 AVL Tree.</p>
+<h2>4. Reflection on the Engineering Process and Technical Challenges</h2>
+<p>The process of modifying, refactoring, and elevating this artifact was an invaluable, iterative learning experience that significantly bridged the gap between academic programming and professional software craft (Abuimeish, 2026; SNHU, n.d.). Prior to this enhancement, my understanding of creational design patterns was largely theoretical; actively implementing the Builder pattern within an existing codebase deepened my appreciation for object immutability, thread safety, and defensive API design. I learned that enforcing invariant validation boundaries at the exact moment of construction drastically simplifies downstream business logic. Because the Builder guarantees that no invalid <code>Contact</code> instance can ever be instantiated, the service layer and repository can operate with complete confidence that all in-flight entities are structurally sound and tamper-proof.</p>
+<p>The primary technical challenge I faced during refactoring was reconciling object immutability with the business requirement to update contact fields (such as phone numbers and addresses) without re-exposing mutable setters or violating identity invariance. In traditional procedural code, developers simply invoke setters, which introduces concurrency race conditions and unpredictable side effects. To resolve this, I engineered the <code>toBuilder()</code> mutation workflow. This method extracts the current entity state into a pre-populated builder, permits field-specific modifications subject to validation, and produces a new immutable <code>Contact</code> instance while strictly enforcing the immutability of the original <code>contactId</code>.</p>
+<p>A second technical challenge involved decoupling the service layer during automated unit testing. In the original CS 320 project, tests ran directly against live in-memory HashMap instances, creating brittle test couplings where service tests could fail due to persistence side effects. I resolved this by integrating Mockito 5 into the JUnit 5 test lifecycle, utilizing <code>@Mock</code> repositories and <code>ArgumentCaptor&lt;Contact&gt;</code> to inspect internal state transitions. This allowed me to verify service business behaviors, duplicate exception propagation, and method delegation in complete isolation from storage mechanics.</p>
+<p>A third challenge centered on ensuring thread safety under concurrent workloads. Standard collections such as <code>HashMap</code> can throw <code>ConcurrentModificationException</code> or experience internal node corruption when accessed by simultaneous threads. By implementing <code>ConcurrentMapContactRepository</code> using <code>ConcurrentHashMap</code> and constructing a multi-threaded stress test with <code>CountDownLatch</code>, I verified that the system maintains data integrity under heavy concurrent write loads. Overcoming these technical hurdles has given me immense confidence in diagnosing architectural deficiencies, refactoring legacy codebases, and articulating software design trade-offs to technical and managerial stakeholders.</p>
+<h2>5. References</h2>
+<ul>
+<li>Abuimeish, M. (2026). <em>CS 499 Module One assignment: ePortfolio enhancement plan</em>. Southern New Hampshire University. https://boombloom.github.io/cs499-eportfolio/</li>
+<li>Bloch, J. (2018). <em>Effective Java</em> (3rd ed.). Addison-Wesley Professional.</li>
+<li>Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). <em>Design patterns: Elements of reusable object-oriented software</em>. Addison-Wesley.</li>
+<li>Southern New Hampshire University. (n.d.). <em>CS 499 Milestone Two guidelines and rubric: Enhancement one: Software design/engineering</em> [Course document]. Brightspace.</li>
+</ul>
+    </article>
+  </main>
+  <footer>
+    <p>&copy; 2026 Mohannad Abuimeish. All rights reserved. | <a href="../index.html">Back to ePortfolio Home</a></p>
+    <p>CS 499: Computer Science Capstone | Southern New Hampshire University</p>
+  </footer>
+</body>
+</html>

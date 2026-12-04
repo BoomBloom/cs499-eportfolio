@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Self-Assessment | Mohannad Abuimeish ePortfolio</title>
+  <style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #3b82f6;
+  --secondary: #0f172a;
+  --accent: #0ea5e9;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #334155;
+  --text-heading: #0f172a;
+  --border: #e2e8f0;
+  --tag-bg: #eff6ff;
+  --tag-text: #1d4ed8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  color: var(--text);
+  background-color: var(--bg);
+}
+header {
+  background-color: var(--secondary);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+}
+nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.nav-brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+.nav-brand span { color: var(--accent); }
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.nav-links a:hover, .nav-links a.active { color: #fff; }
+.sub-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #fff;
+  padding: 3rem 2rem;
+}
+.sub-hero-inner { max-width: 1100px; margin: 0 auto; }
+.sub-hero .eyebrow {
+  color: #7dd3fc;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.5rem;
+}
+.sub-hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.6rem; }
+.sub-hero p { color: #cbd5e1; max-width: 780px; font-size: 1.05rem; }
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+}
+.btn {
+  display: inline-block;
+  background-color: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.55rem 1.05rem;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.88rem;
+  border: 1px solid rgba(255,255,255,0.18);
+  transition: background-color 0.2s;
+}
+.btn:hover { background-color: var(--primary-light); }
+.btn-light {
+  background-color: #ffffff;
+  color: var(--secondary);
+  border: 1px solid #cbd5e1;
+}
+.btn-light:hover { background-color: #e2e8f0; }
+main {
+  max-width: 1100px;
+  margin: 2.5rem auto 4rem auto;
+  padding: 0 1.5rem;
+}
+.panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.2rem;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  margin-bottom: 2.25rem;
+}
+.panel h2 {
+  font-size: 1.55rem;
+  color: var(--text-heading);
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0.5rem;
+  margin: 1.75rem 0 1rem 0;
+}
+.panel h2:first-child { margin-top: 0; }
+.panel h3 {
+  font-size: 1.18rem;
+  color: var(--primary);
+  margin: 1.35rem 0 0.55rem 0;
+}
+.panel p { margin-bottom: 0.9rem; color: #334155; }
+.panel ul, .panel ol { margin: 0.5rem 0 1rem 1.5rem; }
+.panel li { margin-bottom: 0.45rem; }
+.panel code {
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 0.12rem 0.38rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #f1f5f9;
+  color: var(--text-heading);
+  font-weight: 700;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.code-card {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+.code-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e293b;
+  padding: 0.65rem 1rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-bottom: 1px solid #334155;
+}
+.tag-before { background: #7f1d1d; color: #fecaca; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; }
+.tag-after { background: #14532d; color: #bbf7d0; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; }
+.code-card pre {
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.file-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+}
+footer {
+  background-color: var(--secondary);
+  color: #94a3b8;
+  text-align: center;
+  padding: 2.2rem 1rem;
+  font-size: 0.9rem;
+  border-top: 1px solid #334155;
+}
+footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+  
+  <header>
+    <nav>
+      <a href="../index.html" class="nav-brand">Mohannad <span>Abuimeish</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#self-assessment" class="active">Self-Assessment</a></li>
+<li><a href="../index.html#code-review" class="">Code Review</a></li>
+<li><a href="software-design.html" class="">Software Design</a></li>
+<li><a href="algorithms.html" class="">Algorithms</a></li>
+<li><a href="databases.html" class="">Databases</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="sub-hero">
+    <div class="sub-hero-inner">
+      <div class="eyebrow">Module Seven | Holistic Capstone Synthesis</div>
+      <h1>Professional Self-Assessment</h1>
+      <p>Academic progression, outside program examples (CS 250, CS 255, CS 305, CS 360, CS 370, CS 465), and integration of all five CS 499 Course Outcomes.</p>
+      <div class="action-bar">
+        
+          <a href="../index.html" class="btn btn-light">&larr; Portfolio Home</a>
+          <a href="../narratives/Mohannad_Abuimeish_CS499_Professional_Self_Assessment.docx" class="btn">Download Word Document (.docx)</a>
+          <a href="https://github.com/BoomBloom/cs499-eportfolio" target="_blank" class="btn">GitHub Repository</a>
+        
+      </div>
+    </div>
+  </section>
+  <main>
+    
+    <article class="panel">
+      <h2>1. Introduction: Academic Journey, Strengths, and Career Trajectory</h2>
+<p>Completing the Bachelor of Science in Computer Science at Southern New Hampshire University (SNHU) and assembling this capstone ePortfolio marks the transition from writing code that merely satisfies functional prompts to engineering resilient, measurable, production-grade software systems. When I began the program roughly three years ago, my view of software development was largely syntax-driven: if an application compiled, ran without exceptions, and produced expected outputs on happy-path inputs, it felt complete. Progressing through SNHU's core software engineering, systems design, security, and full-stack curriculum—and culminating in the iterative enhancements of CS 499—fundamentally reshaped that perspective. Today, I evaluate every computing solution against non-functional rigor: architectural decoupling, deterministic asymptotic bounds, thread safety, automated regression verification, and proactive defense-in-depth security.</p>
+<p>This maturation crystallized my career specialization as an <strong>Enterprise Software Engineer</strong> focused on <strong>backend systems architecture, microservices, and full-stack API integration</strong>. Across the projects in this portfolio and throughout my degree, my strongest technical differentiators lie in diagnosing structural bottlenecks in legacy codebases, refactoring tightly coupled logic into clean modular layers, and backing design choices with empirical benchmarks and automated test suites. Rather than viewing coding as an isolated activity, I approach engineering as a disciplined lifecycle connecting stakeholder requirements, algorithmic trade-offs, secure persistence, and clear technical communication. To build on this foundation after graduation, I plan to earn the <strong>AWS Certified Solutions Architect – Associate</strong> (or <strong>Google Cloud Associate Cloud Engineer</strong>) certification and <strong>CompTIA Security+</strong>, followed by pursuing a Master of Science in Computer Science or Software Engineering after two to three years of industry practice.</p>
+<h2>2. Core Competencies Across the Computer Science Program</h2>
+<h3>Collaborating in a Team Environment</h3>
+<p>Effective software engineering depends on shared conventions, transparent review workflows, and iterative teamwork rather than solitary heroics. Outside of the artifacts featured in this portfolio, **CS 250 (<em>Software Development Lifecycle</em>)** grounded me in Agile and Scrum collaboration through the <em>SNHU Travel</em> project. Working with user stories taught me to decompose high-level product goals into testable increments with explicit acceptance criteria, estimate backlog items during sprint planning, and adapt cleanly when product priorities shifted mid-sprint. Those habits carried directly into my capstone workflow: across every artifact repository, I enforced standard project layouts (Maven, GNU <code>Makefile</code>, and FastAPI/PyTest structures), atomic Git commit histories, Javadoc/OpenAPI contracts, and reproducible environment templates (<code>.env.example</code>, deterministic seeders) so teammates, QA engineers, and reviewers can clone, build, and verify any service within minutes. Additionally, recording and structuring the <strong>Milestone One Informal Code Review</strong> strengthened my ability to conduct constructive peer walkthroughs that surface architectural debt early and align engineering and management teams around shared remediation plans.</p>
+<h3>Communicating with Stakeholders</h3>
+<p>Technical rigor loses organizational value if engineers cannot translate architectural decisions into business impact for diverse audiences. In **CS 255 (<em>System Analysis and Design</em>)**, the <em>DriverPass</em> driving-education project challenged me to analyze raw client interview transcripts and synthesize stakeholder needs—covering practice exams, lesson scheduling, package purchases, and role-specific workflows for students, instructors, and administrators—into structured functional requirements, non-functional constraints, and UML class and behavioral diagrams. That experience directly informs how I present technical work in this ePortfolio. Rather than leaving codebases as raw repositories, I paired each enhancement with structured architectural diagrams, before-and-after comparison tables, and empirical telemetry—translating low-level mechanics such as JaCoCo coverage (93% instruction / 100% service layer), <code>std::chrono</code> latency microbenchmarks (1,277.53× search speedup), and MongoDB <code>.explain(&quot;executionStats&quot;)</code> scan reductions (99.33% fewer documents examined) into clear, decision-ready evidence for both engineering peers and non-technical stakeholders.</p>
+<h3>Data Structures and Algorithms</h3>
+<p>Selecting the right data structure and managing its time-space trade-offs determines whether a system scales gracefully or collapses under production load. Outside of my capstone algorithms artifact, **CS 370 (<em>Current and Emerging Trends in Computer Science</em>)** deepened my algorithmic problem-solving through the <em>Pirate Intelligent Agent</em> project, in which I trained a Deep Q-Learning agent using experience replay and reward-penalty shaping to autonomously navigate an 8×8 maze without hard-coded pathfinding rules, while **CS 330 (<em>Computational Graphics and Visualization</em>)** reinforced matrix mathematics and spatial pipeline optimization in C++.</p>
+<p>Within this ePortfolio, **CS 300 (<em>ABCU Advising Assistance Program</em>)** serves as the quantitative centerpiece of my algorithmic mastery. Auditing the original C++ implementation exposed a naive, unbalanced Binary Search Tree (BST) whose worst-case height degenerated to <em>O</em>(<em>n</em>) on sorted course catalogs, alongside passive string-based prerequisite lists and raw-pointer memory management. Refactoring the system into a self-balancing <strong>AVL Tree</strong> (<code>LL</code>, <code>RR</code>, <code>LR</code>, and <code>RL</code> rotations) with <code>std::unique_ptr</code> RAII move semantics and adding a <strong>Directed Acyclic Graph (<code>CourseGraph</code>)</strong> supporting 3-color DFS cycle detection and Kahn's topological sort transformed both safety and scalability. Accepting a modest 4-byte height field per <code>AVLNode</code> (~400 KB across 50,000 nodes) and minor rotational bookkeeping eliminated linear degeneration: at <em>N</em> = 50,000 sorted records, tree height dropped from <strong>50,000 to 16</strong>, sorted insertion accelerated <strong>285×</strong> (2.54 s to 8.9 ms), and 5,000 random searches accelerated <strong>1,277.53×</strong> (1,229,040.4 µs to 962.0 µs), backed by a 10/10 passing C++20 unit test suite.</p>
+<h3>Software Engineering and Databases</h3>
+<p>Modern backend engineering sits at the intersection of maintainable application architecture and high-integrity, index-backed persistence. Outside the three capstone artifacts, two full-stack and mobile projects broadened my engineering range: in **CS 465 (<em>Full Stack Development I</em>)**, I built the <em>Travlr Getaways</em> application on the <strong>MEAN stack</strong> (MongoDB, Express, Angular, Node.js with Handlebars templating), connecting a customer-facing travel portal with an administrative single-page application (SPA) over RESTful endpoints; and in **CS 360 (<em>Mobile Architecture and Programming</em>)**, I engineered <em>SmartInventory</em>, a native Java Android application featuring a user authentication portal, full CRUD persistence backed by SQLite, and automated SMS low-stock alerts.</p>
+<p>My capstone enhancements in <strong>CS 320</strong> and <strong>CS 340</strong> push these principles to enterprise production standards:</p>
+<ul>
+<li>**Software Design & Engineering (CS 320 — <em>Grand Strand Systems</em>):<strong> I replaced a monolithic, mutable <code>HashMap</code>-based service with a decoupled </strong>Controller–Service–Repository<strong> architecture in Java 17. Domain entities became immutable (<code>private final</code>) and validated fail-fast via the Gang of Four </strong>Builder<strong> pattern with a <code>toBuilder()</code> copy-mutation workflow, persistence moved behind a <code>ContactRepository</code> contract backed by <code>ConcurrentHashMap</code>, and legacy JUnit 4 tests were upgraded to </strong>77 JUnit 5, Mockito 5, and AssertJ tests<strong> (including 30-thread concurrency stress verification) achieving </strong>93% instruction coverage<strong> and </strong>100% service-layer coverage**.</li>
+<li>**Databases (CS 340 — <em>Grazioso Salvare Animal Rescue Service</em>):<strong> I elevated a 67-line PyMongo wrapper and single-notebook Dash client into a layered </strong>FastAPI<strong> and </strong>Plotly Dash<strong> service backed by strict MongoDB </strong><code>$jsonSchema</code><strong> enforcement (<code>validationLevel=&quot;strict&quot;</code>), Pydantic v2 DTOs, a four-field </strong>Equality-Sort-Range (ESR)<strong> compound B-tree index (<code>idx_rescue_esr</code>), and server-side </strong><code>$match</code>/<code>$group</code>/<code>$facet</code> aggregation pipelines<strong>. Replacing unanchored <code>$regex</code> scans with index-aligned <code>$in</code> breed sets cut examined documents by </strong>97.86%–99.33%<strong> (<code>COLLSCAN</code> to <code>IXSCAN</code>), and shifting analytics into MongoDB delivered a </strong>15.52× speedup<strong> over client-side Pandas grouping across </strong>27/27 passing PyTest integration tests**.</li>
+</ul>
+<h3>Security Mindset</h3>
+<p>Anticipating adversarial abuse requires embedding security controls across transport, application logic, memory ownership, and storage rather than bolting them on afterward. Outside this portfolio, **CS 305 (<em>Software Security</em>)** (<em>Artemis Financial Security Modernization</em>) trained me to perform structured vulnerability assessments and remediate REST API weaknesses using <strong>SHA-256 cryptographic hashing</strong> and <strong>HTTPS/TLS transport hardening</strong> in a Spring Boot service. I carried that same security-first discipline across every layer of my capstone artifacts:</p>
+<ul>
+<li><strong>CS 320:</strong> Eliminated time-of-check to time-of-use (TOCTOU) race conditions via object immutability, enforced strict regex and boundary validation at object construction, prevented internal stack leakage through DTO envelopes and custom domain exceptions, and masked sensitive phone numbers in <code>toString()</code> logs.</li>
+<li><strong>CS 300:</strong> Neutralized <strong>Algorithmic Complexity Denial-of-Service</strong> vectors by guaranteeing <em>O</em>(log <em>n</em>) AVL height bounds on adversarial sorted inputs, eliminated dangling pointers, double-frees, and use-after-free risks via <code>std::unique_ptr</code> RAII single-ownership semantics, and prevented infinite recursion crashes through 3-color DFS prerequisite cycle detection.</li>
+<li><strong>CS 340:</strong> Eradicated plaintext database credentials via <code>.env</code> environment isolation and <code>urllib.parse.quote_plus</code> URI escaping, enforced salted <strong><code>bcrypt</code></strong> password hashing and signed <strong><code>HS256</code> JWT</strong> authentication with least-privilege <strong>RBAC</strong> (<code>admin</code>, <code>trainer</code>, <code>viewer</code>), neutralized NoSQL operator injection (<code>$where</code>, <code>$ne</code>, dotted paths) via allowlisted query sanitization, and replaced unrestricted <code>delete_many</code> calls with targeted single-record deletion.</li>
+</ul>
+<h2>3. Synthesis of the ePortfolio Artifacts</h2>
+<p>The components that follow this self-assessment form a cohesive full-stack systems engineering narrative aligned with all five CS 499 course outcomes:</p>
+<ol>
+<li><strong>Milestone One — Informal Code Review Walkthrough:</strong> Establishes the architectural baseline by critically auditing the original CS 320, CS 300, and CS 340 codebases, diagnosing structural coupling, complexity bottlenecks, and security vulnerabilities before refactoring (<strong>Outcomes 1, 2, 5</strong>).</li>
+<li><strong>Enhancement One — Software Design & Engineering (CS 320, Java 17):</strong> Demonstrates enterprise object-oriented architecture, GoF creational patterns, thread-safe concurrency, and high-coverage automated testing at the application service tier (<strong>Outcomes 1, 4, 5</strong>).</li>
+<li><strong>Enhancement Two — Algorithms & Data Structures (CS 300, C++20):</strong> Demonstrates deterministic logarithmic performance, RAII memory safety, graph-based dependency validation, and empirical complexity trade-off analysis (<strong>Outcomes 3, 4, 5</strong>).</li>
+<li><strong>Enhancement Three — Databases (CS 340, Python / FastAPI / MongoDB):</strong> Demonstrates zero-trust credential management, RBAC authorization, schema enforcement, compound ESR B-tree indexing, and server-side aggregation pipelines (<strong>Outcomes 1, 2, 3, 4, 5</strong>).</li>
+</ol>
+<p>Together, these artifacts validate my readiness to design, secure, optimize, document, and deliver production software systems in an enterprise engineering role.</p>
+<h2>4. References</h2>
+<ul>
+<li>Abuimeish, M. (2026a). <em>CS 499 Module One assignment: ePortfolio enhancement plan</em>. Southern New Hampshire University. https://boombloom.github.io/cs499-eportfolio/</li>
+<li>Abuimeish, M. (2026b). <em>CS250, CS255, CS-305-Software-Security, CS-370, CS-465, and snhu-cs360-portfolio</em> [Course repositories]. GitHub. https://github.com/BoomBloom</li>
+<li>Bloch, J. (2018). <em>Effective Java</em> (3rd ed.). Addison-Wesley Professional.</li>
+<li>Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2022). <em>Introduction to algorithms</em> (4th ed.). MIT Press.</li>
+<li>Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). <em>Design patterns: Elements of reusable object-oriented software</em>. Addison-Wesley.</li>
+<li>Kleppmann, M. (2017). <em>Designing data-intensive applications: The big ideas behind reliable, scalable, and maintainable systems</em>. O'Reilly Media.</li>
+<li>MongoDB, Inc. (2024). <em>MongoDB manual: Compound indexes, ESR rule, schema validation, and aggregation pipeline optimization</em>. https://www.mongodb.com/docs/manual/</li>
+<li>OWASP Foundation. (2021). <em>OWASP Top 10: The ten most critical web application security risks</em>. https://owasp.org/www-project-top-ten/</li>
+<li>Southern New Hampshire University. (n.d.). <em>CS 499 Computer Science capstone final project guidelines and rubric</em> [Course document]. Brightspace.</li>
+</ul>
+    </article>
+  </main>
+  <footer>
+    <p>&copy; 2026 Mohannad Abuimeish. All rights reserved. | <a href="../index.html">Back to ePortfolio Home</a></p>
+    <p>CS 499: Computer Science Capstone | Southern New Hampshire University</p>
+  </footer>
+</body>
+</html>

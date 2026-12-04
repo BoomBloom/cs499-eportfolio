@@ -27,7 +27,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
+      line-height: 1.65;
       color: var(--text);
       background-color: var(--bg);
     }
@@ -39,7 +39,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
     }
 
     nav {
@@ -49,6 +49,8 @@
       justify-content: space-between;
       align-items: center;
       padding: 1rem 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
     }
 
     .nav-brand {
@@ -68,13 +70,14 @@
     .nav-links {
       display: flex;
       list-style: none;
-      gap: 1.5rem;
+      gap: 1.4rem;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
       color: #cbd5e1;
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 500;
       transition: color 0.2s ease;
     }
@@ -87,49 +90,49 @@
     .hero {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: white;
-      padding: 4.5rem 2rem;
+      padding: 4rem 2rem;
       text-align: center;
     }
 
     .hero-content {
-      max-width: 850px;
+      max-width: 900px;
       margin: 0 auto;
     }
 
     .hero h1 {
-      font-size: 2.75rem;
+      font-size: 2.65rem;
       font-weight: 800;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
       letter-spacing: -0.02em;
     }
 
     .hero p {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: #93c5fd;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
 
     .badge-container {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 1.5rem;
+      gap: 0.55rem;
+      margin-top: 1.25rem;
     }
 
     .badge {
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #e0f2fe;
       padding: 0.35rem 0.85rem;
       border-radius: 9999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 500;
     }
 
     /* Main Container */
     main {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 3rem auto;
       padding: 0 1.5rem;
     }
@@ -141,15 +144,12 @@
     .section-header {
       border-bottom: 2px solid var(--border);
       padding-bottom: 0.75rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
     }
 
     .section-header h2 {
       font-size: 1.85rem;
       color: var(--text-heading);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
     }
 
     .section-header p {
@@ -158,20 +158,80 @@
       margin-top: 0.25rem;
     }
 
+    /* Self Assessment */
+    .assessment-box {
+      background: white;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 2.2rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .assessment-box h3 {
+      color: var(--text-heading);
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .assessment-box h4 {
+      color: var(--primary);
+      font-size: 1.05rem;
+      margin-top: 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .assessment-box p {
+      margin-bottom: 0.85rem;
+      font-size: 0.97rem;
+      color: #334155;
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+      margin: 1.25rem 0 1.5rem 0;
+    }
+
+    .pillar-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem;
+    }
+
+    .pillar-card h5 {
+      color: var(--primary);
+      font-size: 0.98rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.9rem;
+      margin-bottom: 0;
+    }
+
     /* Cards */
     .card-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 2rem;
+      gap: 1.75rem;
     }
 
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border);
+      border-top: 4px solid var(--primary-light);
       border-radius: 12px;
-      padding: 2rem;
+      padding: 1.85rem;
       box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
       transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .card:hover {
@@ -186,34 +246,56 @@
       color: var(--primary-light);
       letter-spacing: 0.05em;
       margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-pill {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0;
     }
 
     .card h3 {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       color: var(--text-heading);
       margin-bottom: 0.75rem;
     }
 
     .card p {
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       color: #475569;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
     }
 
     .tech-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 0.4rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
 
     .tech-tag {
       background: var(--tag-bg);
       color: var(--tag-text);
-      font-size: 0.75rem;
-      padding: 0.25rem 0.6rem;
+      font-size: 0.74rem;
+      padding: 0.24rem 0.58rem;
       border-radius: 6px;
       font-weight: 600;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: auto;
     }
 
     .btn {
@@ -221,10 +303,10 @@
       background-color: var(--primary);
       color: white;
       text-decoration: none;
-      padding: 0.6rem 1.2rem;
+      padding: 0.52rem 1rem;
       border-radius: 6px;
       font-weight: 500;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       transition: background-color 0.2s;
     }
 
@@ -242,40 +324,78 @@
       background-color: #e2e8f0;
     }
 
-    /* Video Placeholder */
+    /* Video Section */
     .video-box {
       background: #0f172a;
       color: white;
       border-radius: 12px;
-      padding: 3rem 2rem;
-      text-align: center;
+      padding: 2rem;
       border: 1px solid #334155;
     }
 
     .video-box h3 {
       margin-bottom: 0.5rem;
       color: #38bdf8;
+      font-size: 1.3rem;
     }
 
     .video-box p {
-      color: #94a3b8;
-      max-width: 600px;
-      margin: 0 auto 1.5rem auto;
+      color: #cbd5e1;
+      margin-bottom: 1.25rem;
       font-size: 0.95rem;
     }
 
-    /* Self Assessment Callout */
-    .assessment-box {
+    .video-embed {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      margin-bottom: 1.25rem;
+      background: #020617;
+    }
+
+    .video-embed iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Outcomes Table */
+    .table-wrap {
+      overflow-x: auto;
       background: white;
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 2rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
       box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
     }
 
-    .assessment-box h3 {
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
       color: var(--text-heading);
-      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
     }
 
     footer {
@@ -288,7 +408,7 @@
     }
 
     footer p {
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     footer a {
@@ -304,10 +424,11 @@
     <nav>
       <a href="#" class="nav-brand">Mohannad <span>Abuimeish</span></a>
       <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#code-review">Code Review</a></li>
-        <li><a href="#enhancements">Artifact Enhancements</a></li>
         <li><a href="#self-assessment">Self-Assessment</a></li>
+        <li><a href="#code-review">Code Review</a></li>
+        <li><a href="#enhancements">Artifacts &amp; Narratives</a></li>
+        <li><a href="#outcomes">Course Outcomes</a></li>
+        <li><a href="https://github.com/BoomBloom/cs499-eportfolio" target="_blank">GitHub Repo</a></li>
       </ul>
     </nav>
   </header>
@@ -316,153 +437,254 @@
   <section class="hero">
     <div class="hero-content">
       <h1>Computer Science Capstone ePortfolio</h1>
-      <p>A synthesis of Software Design, Algorithmic Principles, and Database Systems Engineering.</p>
+      <p>Enterprise Software Engineering, Backend Systems Architecture &amp; Full-Stack API Integration</p>
       <div class="badge-container">
-        <span class="badge">B.S. Computer Science</span>
-        <span class="badge">Southern New Hampshire University</span>
-        <span class="badge">Full-Stack & Systems Engineering</span>
+        <span class="badge">B.S. Computer Science &mdash; SNHU</span>
+        <span class="badge">77 JUnit 5 Tests (93% Cov)</span>
+        <span class="badge">1,277.5x AVL Search Speedup</span>
+        <span class="badge">99.33% Scan Reduction (IXSCAN)</span>
+        <span class="badge">15.52x MongoDB $facet Analytics</span>
+        <span class="badge">27/27 PyTest Passing</span>
       </div>
     </div>
   </section>
 
   <!-- Main Content -->
   <main>
-    <!-- About Section -->
-    <section id="about">
+    <!-- 1. Professional Self-Assessment (Presented First per CS 499 Rubric) -->
+    <section id="self-assessment">
       <div class="section-header">
-        <h2>Professional Profile</h2>
-        <p>Introduction to academic journey, specialization goals, and capstone focus</p>
+        <h2>Professional Self-Assessment</h2>
+        <p>Holistic capstone introduction, program-wide competencies, and quantifiable artifact synthesis</p>
       </div>
       <div class="assessment-box">
-        <h3>Welcome to My Capstone ePortfolio</h3>
+        <h3>Academic Journey, Engineering Philosophy &amp; Career Focus</h3>
         <p>
-          I am a software engineering candidate completing my Bachelor of Science in Computer Science at Southern New Hampshire University. 
-          Throughout my coursework and professional projects, I have developed expertise in architecting modular backend services, 
-          optimizing data structures for deterministic algorithmic efficiency, and building secure database systems.
+          Completing my Bachelor of Science in Computer Science at Southern New Hampshire University (SNHU) and assembling this capstone ePortfolio marks my progression from writing functionally correct scripts to engineering modular, measurable, production-grade systems. Throughout my degree, I sharpened my focus into a specialization in <strong>Enterprise Software Engineering, Backend Systems Architecture, and Full-Stack API Integration</strong>&mdash;grounded in non-functional rigor across decoupling, deterministic complexity bounds, thread safety, automated testing, and zero-trust security.
         </p>
-        <br>
         <p>
-          This ePortfolio showcases the iterative enhancement of three core artifacts across the primary categories of computer science: 
-          <strong>Software Design and Engineering</strong>, <strong>Algorithms and Data Structures</strong>, and <strong>Databases</strong>.
+          Following graduation, I plan to earn the <strong>AWS Certified Solutions Architect &ndash; Associate</strong> (or <strong>Google Cloud Associate Cloud Engineer</strong>) credential alongside <strong>CompTIA Security+</strong>, and pursue an M.S. in Computer Science or Software Engineering after gaining two to three years of industry engineering experience.
         </p>
+
+        <div class="pillar-grid">
+          <div class="pillar-card">
+            <h5>Team Collaboration (CS 250 + Capstone)</h5>
+            <p>
+              In <strong>CS 250 (<em>Software Development Lifecycle</em>)</strong>, I applied Agile/Scrum user stories, sprint planning, and mid-sprint acceptance-criteria adaptation on the <em>SNHU Travel</em> project. I carried that discipline into standardized Maven, Makefile, and FastAPI layouts, atomic Git commits, OpenAPI contracts, and peer code reviews.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <h5>Stakeholder Communication (CS 255 + Capstone)</h5>
+            <p>
+              In <strong>CS 255 (<em>System Analysis and Design</em>)</strong>, I analyzed client interviews for <em>DriverPass</em> to translate business needs into functional requirements and UML diagrams. Here, I translate JaCoCo coverage, <code>std::chrono</code> timings, and MongoDB <code>.explain()</code> telemetry into executive-ready narratives.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <h5>Data Structures &amp; Algorithms (CS 370, CS 330 &amp; CS 300)</h5>
+            <p>
+              Beyond training a Deep Q-Learning maze agent in <strong>CS 370</strong> and 3D C++ pipelines in <strong>CS 330</strong>, I refactored an unbalanced <strong>CS 300</strong> BST into a self-balancing C++20 <strong>AVL Tree</strong> + <strong>CourseGraph DAG</strong> (3-color DFS &amp; Kahn&rsquo;s topological sort), cutting tree height at 50K nodes from 50,000 to 16 and delivering a <strong>1,277.53x search speedup</strong>.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <h5>Software Engineering &amp; Databases (CS 465, CS 360, CS 320 &amp; CS 340)</h5>
+            <p>
+              Alongside building the <em>Travlr Getaways</em> MEAN stack in <strong>CS 465</strong> and the <em>SmartInventory</em> Android/SQLite app in <strong>CS 360</strong>, I delivered a layered Java 17 <strong>CS 320</strong> service (GoF Builder, <code>ConcurrentHashMap</code>, 77 tests / 93% coverage) and a <strong>CS 340</strong> FastAPI/MongoDB service (<code>$jsonSchema</code>, ESR compound index, 15.52x <code>$facet</code> pipelines, 27/27 tests).
+            </p>
+          </div>
+          <div class="pillar-card">
+            <h5>Security Mindset (CS 305 + All Artifacts)</h5>
+            <p>
+              Expanding on <strong>CS 305 (<em>Software Security</em>)</strong>&mdash;where I hardened <em>Artemis Financial</em> with SHA-256 hashing and HTTPS/TLS&mdash;I embedded defense-in-depth across all capstone tiers: immutable TOCTOU-safe Java entities, RAII memory safety and DoS-resistant <em>O</em>(log <em>n</em>) AVL bounds, and <code>bcrypt</code>/<code>HS256</code> JWT RBAC with NoSQL injection sanitization.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <h5>Unified Portfolio Architecture</h5>
+            <p>
+              Together, the <strong>Milestone One Code Review</strong> and the three enhancements across <strong>Java 17</strong>, <strong>C++20</strong>, and <strong>Python/MongoDB</strong> form a cohesive full-stack blueprint demonstrating all five SNHU CS 499 Course Outcomes.
+            </p>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <a href="pages/self-assessment.html" class="btn">Read Complete Self-Assessment</a>
+          <a href="narratives/Mohannad_Abuimeish_CS499_Professional_Self_Assessment.docx" class="btn btn-secondary">Download Self-Assessment (.docx)</a>
+        </div>
       </div>
     </section>
 
-    <!-- Code Review Section -->
+    <!-- 2. Code Review Section -->
     <section id="code-review">
       <div class="section-header">
-        <h2>Milestone One: Informal Code Review</h2>
-        <p>Critical video walkthrough and vulnerability analysis of pre-enhanced source code</p>
+        <h2>Milestone One: Informal Code Review Walkthrough</h2>
+        <p>13.5-minute video audit of existing functionality, code smells, security flaws, and planned enhancements</p>
       </div>
       <div class="video-box">
-        <h3>Code Review Walkthrough Presentation</h3>
+        <h3>Code Review Video Presentation</h3>
         <p>
-          A video presentation examining existing functionality, code quality, logic efficiency, and security vulnerabilities 
-          across the three original artifacts before planned enhancements.
+          A comprehensive walkthrough evaluating the pre-enhanced CS 320 Java Contact Service, CS 300 C++ Advising BST, and CS 340 Python/MongoDB Dashboard&mdash;mapping diagnosed flaws to the five CS 499 course outcomes prior to refactoring.
         </p>
-        <a href="#enhancements" class="btn">View Enhancement Plans</a>
+        <div class="video-embed">
+          <iframe
+            src="https://www.youtube.com/embed/QhhhAli65uo"
+            title="CS 499 Milestone One: Informal Code Review Walkthrough | Mohannad Abuimeish"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="btn-group">
+          <a href="https://youtu.be/QhhhAli65uo" target="_blank" class="btn">Watch on YouTube</a>
+          <a href="CS499_Module_One_Assignment_Enhancement_Plan.md" class="btn btn-secondary" style="background:#1e293b;color:#e2e8f0;border-color:#475569;">View Enhancement Plan (.md)</a>
+          <a href="#enhancements" class="btn btn-secondary" style="background:#1e293b;color:#e2e8f0;border-color:#475569;">Explore Enhanced Artifacts</a>
+        </div>
       </div>
     </section>
 
-    <!-- Enhancements Grid -->
+    <!-- 3. Artifacts & Narratives Grid -->
     <section id="enhancements">
       <div class="section-header">
-        <h2>Planned Artifact Enhancements</h2>
-        <p>Demonstrating technical mastery across key computer science domains</p>
+        <h2>Original &amp; Enhanced Artifacts with Narratives</h2>
+        <p>Inspect before-and-after code comparisons, rendered narratives, live repositories, and downloadable bundles</p>
       </div>
-      
+
       <div class="card-grid">
         <!-- Enhancement 1 -->
-        <div class="card" style="border-top: 4px solid var(--primary-light);">
-          <div class="card-category" style="display: flex; justify-content: space-between; align-items: center;">
-            <span>Category One</span>
-            <span style="background: #dcfce7; color: #166534; font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 700;">✓ Completed (Milestone Two)</span>
+        <div class="card">
+          <div>
+            <div class="card-category">
+              <span>Category One</span>
+              <span class="status-pill">&check; Completed (Milestone Two)</span>
+            </div>
+            <h3>Software Design &amp; Engineering</h3>
+            <p>
+              <strong>Origin:</strong> CS 320 Software Testing &amp; QA (Java Contact/Task Service)<br><br>
+              Transformed a monolithic, mutable in-memory service into a decoupled <strong>Controller&ndash;Service&ndash;Repository</strong> architecture. Engineered immutable Java 17 domain entities with the GoF Builder pattern, copy-builder <code>toBuilder()</code> updates, thread-safe <code>ConcurrentHashMap</code> storage, and <strong>77 JUnit 5/Mockito tests</strong> achieving <strong>93% JaCoCo coverage</strong> (100% service layer).
+            </p>
+            <div class="tech-tags">
+              <span class="tech-tag">Java 17</span>
+              <span class="tech-tag">GoF Builder &amp; toBuilder()</span>
+              <span class="tech-tag">Controller-Service-Repo</span>
+              <span class="tech-tag">JUnit 5 &amp; Mockito</span>
+              <span class="tech-tag">JaCoCo 93% Cov</span>
+            </div>
           </div>
-          <h3>Software Design & Engineering</h3>
-          <p>
-            <strong>Origin:</strong> CS 320 Software Testing & QA (Java Contact/Task Service)<br><br>
-            Transformed a monolithic in-memory service into an enterprise, multi-tier Controller-Service-Repository architecture. 
-            Engineered an immutable domain model with GoF Builder pattern, fail-fast boundary validation, thread-safe concurrent storage 
-            (ConcurrentHashMap), copy-builder <code>toBuilder()</code> mutation workflow, and 77 automated JUnit 5/Mockito tests achieving 93% code coverage.
-          </p>
-          <div class="tech-tags">
-            <span class="tech-tag">Java 17</span>
-            <span class="tech-tag">GoF Builder</span>
-            <span class="tech-tag">Controller-Service-Repo</span>
-            <span class="tech-tag">JUnit 5 & Mockito</span>
-            <span class="tech-tag">JaCoCo 93% Cov</span>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;">
-            <a href="narratives/Milestone_Two_Software_Design_Narrative.md" class="btn" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;">Read Narrative</a>
-            <a href="https://github.com/BoomBloom/CS320-final-project" target="_blank" class="btn btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;">GitHub Repository</a>
-            <a href="artifacts/software-design/Mohannad_Abuimeish_CS499_Milestone_Two_Artifacts.zip" class="btn btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;">Download Artifacts (.zip)</a>
+          <div class="btn-group">
+            <a href="pages/software-design.html" class="btn">Narrative &amp; Code Comparison</a>
+            <a href="https://github.com/BoomBloom/cs499-eportfolio/tree/main/artifacts/software-design/original" target="_blank" class="btn btn-secondary">Original Code</a>
+            <a href="https://github.com/BoomBloom/cs499-eportfolio/tree/main/artifacts/software-design/enhanced" target="_blank" class="btn btn-secondary">Enhanced Code</a>
+            <a href="artifacts/software-design/Mohannad_Abuimeish_CS499_Milestone_Two_Artifacts.zip" class="btn btn-secondary">Download (.zip)</a>
           </div>
         </div>
 
         <!-- Enhancement 2 -->
         <div class="card">
-          <div class="card-category">Category Two</div>
-          <h3>Algorithms & Data Structures</h3>
-          <p>
-            <strong>Origin:</strong> CS 300 Data Structures (C++ Course Advising BST)<br><br>
-            Upgraded an unbalanced Binary Search Tree prone to $O(n)$ degradation into a self-balancing AVL Tree guaranteeing strict $O(\log n)$ search time, 
-            eliminating memory leaks via modern C++20 smart pointers (RAII), implementing 3-color DFS prerequisite cycle detection and Kahn's topological sort, 
-            and delivering a 1,277x empirical search speedup verified through <code>std::chrono</code> benchmarking.
-          </p>
-          <div class="tech-tags">
-            <span class="tech-tag">C++20</span>
-            <span class="tech-tag">AVL Tree (LL, RR, LR, RL)</span>
-            <span class="tech-tag">RAII std::unique_ptr</span>
-            <span class="tech-tag">DAG Cycle Detection</span>
-            <span class="tech-tag">Topological Sort</span>
-            <span class="tech-tag">std::chrono 1,277x Speedup</span>
+          <div>
+            <div class="card-category">
+              <span>Category Two</span>
+              <span class="status-pill">&check; Completed (Milestone Three)</span>
+            </div>
+            <h3>Algorithms &amp; Data Structures</h3>
+            <p>
+              <strong>Origin:</strong> CS 300 Data Structures (C++ Course Advising BST)<br><br>
+              Upgraded an unbalanced Binary Search Tree prone to <em>O</em>(<em>n</em>) degeneration into a self-balancing <strong>AVL Tree</strong> guaranteeing strict <em>O</em>(log <em>n</em>) complexity, eliminated raw-pointer risks via C++20 <code>std::unique_ptr</code> RAII move semantics, added a <strong>CourseGraph DAG</strong> (3-color DFS cycle detection + Kahn&rsquo;s topological sort), and verified a <strong>1,277.53x search speedup</strong> (10/10 tests passing).
+            </p>
+            <div class="tech-tags">
+              <span class="tech-tag">C++20</span>
+              <span class="tech-tag">AVL Tree (LL, RR, LR, RL)</span>
+              <span class="tech-tag">RAII std::unique_ptr</span>
+              <span class="tech-tag">DAG Cycle Detection</span>
+              <span class="tech-tag">Topological Sort</span>
+              <span class="tech-tag">1,277.5x Speedup</span>
+            </div>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;">
-            <a href="narratives/Milestone_Three_Algorithms_Narrative.md" class="btn" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;">Read Narrative</a>
-            <a href="https://github.com/BoomBloom/CS300-ABCU-Advising-Program" target="_blank" class="btn btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;">GitHub Repository</a>
-            <a href="artifacts/algorithms/Mohannad_Abuimeish_CS499_Milestone_Three_Artifacts.zip" class="btn btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;">Download Artifacts (.zip)</a>
+          <div class="btn-group">
+            <a href="pages/algorithms.html" class="btn">Narrative &amp; Code Comparison</a>
+            <a href="https://github.com/BoomBloom/cs499-eportfolio/tree/main/artifacts/algorithms/original" target="_blank" class="btn btn-secondary">Original Code</a>
+            <a href="https://github.com/BoomBloom/cs499-eportfolio/tree/main/artifacts/algorithms/enhanced" target="_blank" class="btn btn-secondary">Enhanced Code</a>
+            <a href="artifacts/algorithms/Mohannad_Abuimeish_CS499_Milestone_Three_Artifacts.zip" class="btn btn-secondary">Download (.zip)</a>
           </div>
         </div>
 
         <!-- Enhancement 3 -->
         <div class="card">
-          <div class="card-category">Category Three</div>
-          <h3>Databases</h3>
-          <p>
-            <strong>Origin:</strong> CS 340 Client/Server Development (MongoDB Grazioso Dashboard)<br><br>
-            Modernizing the data layer with environment-variable credential isolation, compound indexing to replace full collection scans (`COLLSCAN`), 
-            Pydantic schema validation, and server-side MongoDB Aggregation Pipelines.
-          </p>
-          <div class="tech-tags">
-            <span class="tech-tag">Python</span>
-            <span class="tech-tag">MongoDB</span>
-            <span class="tech-tag">Aggregation Pipelines</span>
-            <span class="tech-tag">Compound Indexing</span>
+          <div>
+            <div class="card-category">
+              <span>Category Three</span>
+              <span class="status-pill">&check; Completed (Milestone Four)</span>
+            </div>
+            <h3>Databases</h3>
+            <p>
+              <strong>Origin:</strong> CS 340 Client/Server Development (MongoDB Grazioso Dashboard)<br><br>
+              Re-engineered the data layer with <code>.env</code> secret isolation, salted <code>bcrypt</code> + <code>HS256</code> JWT RBAC, MongoDB <code>$jsonSchema</code> &amp; Pydantic v2 validation, NoSQL injection sanitization, a compound ESR index reducing scanned documents by <strong>99.33%</strong> (<code>COLLSCAN</code> &rarr; <code>IXSCAN</code>), and server-side <code>$facet</code> pipelines delivering a <strong>15.52x analytics speedup</strong> (27/27 PyTest passing).
+            </p>
+            <div class="tech-tags">
+              <span class="tech-tag">Python &amp; FastAPI</span>
+              <span class="tech-tag">MongoDB $jsonSchema</span>
+              <span class="tech-tag">Compound ESR Index</span>
+              <span class="tech-tag">$facet Pipelines 15.5x</span>
+              <span class="tech-tag">JWT &amp; bcrypt RBAC</span>
+              <span class="tech-tag">PyTest (27/27)</span>
+            </div>
           </div>
-          <span class="btn btn-secondary">Milestone Four</span>
+          <div class="btn-group">
+            <a href="pages/databases.html" class="btn">Narrative &amp; Code Comparison</a>
+            <a href="https://github.com/BoomBloom/cs499-eportfolio/tree/main/artifacts/databases/original" target="_blank" class="btn btn-secondary">Original Code</a>
+            <a href="https://github.com/BoomBloom/cs499-eportfolio/tree/main/artifacts/databases/enhanced" target="_blank" class="btn btn-secondary">Enhanced Code</a>
+            <a href="artifacts/databases/Mohannad_Abuimeish_CS499_Milestone_Four_Artifacts.zip" class="btn btn-secondary">Download (.zip)</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Professional Self-Assessment -->
-    <section id="self-assessment">
+    <!-- 4. Course Outcomes Matrix -->
+    <section id="outcomes">
       <div class="section-header">
-        <h2>Professional Self-Assessment</h2>
-        <p>Comprehensive reflection on academic growth, technical strengths, and industry readiness</p>
+        <h2>CS 499 Course Outcomes Alignment</h2>
+        <p>Evidence mapping across all five Computer Science program outcomes</p>
       </div>
-      <div class="assessment-box">
-        <h3>Capstone Synthesis (Module Seven)</h3>
-        <p>
-          The professional self-assessment serves as the comprehensive synthesis of my Computer Science degree, reflecting on team collaboration, 
-          stakeholder communication, algorithmic design decisions, database architecture, and cybersecurity principles.
-        </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Course Outcome</th>
+              <th>Primary Artifacts &amp; Evidence</th>
+              <th>Quantifiable Verification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Collaborative Environments</strong></td>
+              <td>Code Review Video, CS 320 (Maven/Javadoc), CS 340 (OpenAPI <code>/docs</code>, <code>.env.example</code>), CS 250 Agile</td>
+              <td>Standardized multi-repo layouts, atomic Git history, Swagger UI contracts</td>
+            </tr>
+            <tr>
+              <td><strong>2. Professional Communications</strong></td>
+              <td>13.5-min Code Review, Three Milestone Narratives, Rendered GitHub Pages UI, CS 255 Requirements</td>
+              <td>Structured before/after code diffs, architectural diagrams, APA citations</td>
+            </tr>
+            <tr>
+              <td><strong>3. Algorithmic Principles &amp; Trade-offs</strong></td>
+              <td>CS 300 AVL Tree &amp; CourseGraph DAG; CS 340 Compound ESR B-Tree Index &amp; <code>$facet</code> Pipelines</td>
+              <td>1,277.53x AVL search speedup; 99.33% MongoDB scan drop; 15.52x analytics speedup</td>
+            </tr>
+            <tr>
+              <td><strong>4. Modern Techniques &amp; Tools</strong></td>
+              <td>Java 17 / JUnit 5 / Mockito / JaCoCo; C++20 RAII / <code>Makefile</code>; FastAPI / Pydantic v2 / PyTest</td>
+              <td>77/77 Java tests (93% cov); 10/10 C++ tests; 27/27 Python integration tests</td>
+            </tr>
+            <tr>
+              <td><strong>5. Security Mindset</strong></td>
+              <td>CS 305 (SHA-256/TLS); CS 320 Immutability; CS 300 DoS/RAII Safety; CS 340 JWT/bcrypt/Sanitizer</td>
+              <td>Zero plaintext secrets; RBAC guards; strict <code>$jsonSchema</code>; zero raw pointers</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
   <footer>
-    <p>&copy; 2026 Mohannad Abuimeish. All rights reserved.</p>
+    <p>&copy; 2026 Mohannad Abuimeish. All rights reserved. | <a href="https://github.com/BoomBloom/cs499-eportfolio" target="_blank">GitHub Repository</a></p>
     <p>CS 499: Computer Science Capstone | Southern New Hampshire University</p>
   </footer>
 

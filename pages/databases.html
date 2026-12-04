@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enhancement Three: Databases | Mohannad Abuimeish ePortfolio</title>
+  <style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #3b82f6;
+  --secondary: #0f172a;
+  --accent: #0ea5e9;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #334155;
+  --text-heading: #0f172a;
+  --border: #e2e8f0;
+  --tag-bg: #eff6ff;
+  --tag-text: #1d4ed8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  color: var(--text);
+  background-color: var(--bg);
+}
+header {
+  background-color: var(--secondary);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+}
+nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.nav-brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+.nav-brand span { color: var(--accent); }
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.nav-links a:hover, .nav-links a.active { color: #fff; }
+.sub-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #fff;
+  padding: 3rem 2rem;
+}
+.sub-hero-inner { max-width: 1100px; margin: 0 auto; }
+.sub-hero .eyebrow {
+  color: #7dd3fc;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.5rem;
+}
+.sub-hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.6rem; }
+.sub-hero p { color: #cbd5e1; max-width: 780px; font-size: 1.05rem; }
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+}
+.btn {
+  display: inline-block;
+  background-color: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.55rem 1.05rem;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.88rem;
+  border: 1px solid rgba(255,255,255,0.18);
+  transition: background-color 0.2s;
+}
+.btn:hover { background-color: var(--primary-light); }
+.btn-light {
+  background-color: #ffffff;
+  color: var(--secondary);
+  border: 1px solid #cbd5e1;
+}
+.btn-light:hover { background-color: #e2e8f0; }
+main {
+  max-width: 1100px;
+  margin: 2.5rem auto 4rem auto;
+  padding: 0 1.5rem;
+}
+.panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.2rem;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  margin-bottom: 2.25rem;
+}
+.panel h2 {
+  font-size: 1.55rem;
+  color: var(--text-heading);
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0.5rem;
+  margin: 1.75rem 0 1rem 0;
+}
+.panel h2:first-child { margin-top: 0; }
+.panel h3 {
+  font-size: 1.18rem;
+  color: var(--primary);
+  margin: 1.35rem 0 0.55rem 0;
+}
+.panel p { margin-bottom: 0.9rem; color: #334155; }
+.panel ul, .panel ol { margin: 0.5rem 0 1rem 1.5rem; }
+.panel li { margin-bottom: 0.45rem; }
+.panel code {
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 0.12rem 0.38rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #f1f5f9;
+  color: var(--text-heading);
+  font-weight: 700;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.code-card {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+.code-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e293b;
+  padding: 0.65rem 1rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-bottom: 1px solid #334155;
+}
+.tag-before { background: #7f1d1d; color: #fecaca; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; }
+.tag-after { background: #14532d; color: #bbf7d0; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; }
+.code-card pre {
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.file-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+}
+footer {
+  background-color: var(--secondary);
+  color: #94a3b8;
+  text-align: center;
+  padding: 2.2rem 1rem;
+  font-size: 0.9rem;
+  border-top: 1px solid #334155;
+}
+footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+  
+  <header>
+    <nav>
+      <a href="../index.html" class="nav-brand">Mohannad <span>Abuimeish</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#self-assessment" class="">Self-Assessment</a></li>
+<li><a href="../index.html#code-review" class="">Code Review</a></li>
+<li><a href="software-design.html" class="">Software Design</a></li>
+<li><a href="algorithms.html" class="">Algorithms</a></li>
+<li><a href="databases.html" class="active">Databases</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="sub-hero">
+    <div class="sub-hero-inner">
+      <div class="eyebrow">Milestone Four | CS 340 Grazioso Salvare Animal Rescue Service</div>
+      <h1>Enhancement Three: Databases</h1>
+      <p>Environment-isolated secrets, bcrypt + HS256 JWT RBAC, MongoDB $jsonSchema validation, compound ESR B-tree index (99.33% scan reduction), and 15.52x server-side $facet pipelines.</p>
+      <div class="action-bar">
+        
+          <a href="../index.html" class="btn btn-light">&larr; Portfolio Home</a>
+          <a href="../artifacts/databases/Mohannad_Abuimeish_CS499_Milestone_Four_Artifacts.zip" class="btn">Download Artifacts (.zip)</a>
+          <a href="../narratives/Mohannad_Abuimeish_CS499_Milestone_Four_Narrative.docx" class="btn">Download Narrative (.docx)</a>
+        
+      </div>
+    </div>
+  </section>
+  <main>
+    
+    <section class="panel">
+      <h2>Before &amp; After Code Comparison (Original vs. Enhanced)</h2>
+      <p>Comparison of the baseline CS 340 PyMongo wrapper with hardcoded credentials and unindexed queries versus the hardened repository enforcing compound ESR indexes, <code>$jsonSchema</code>, and Pydantic v2 validation.</p>
+      <div class="compare-grid">
+        <div class="code-card">
+          <div class="code-card-head">
+            <span>Original: CRUD_Python_Module.py</span>
+            <span class="tag-before">Before</span>
+          </div>
+          <pre><code>class AnimalShelter(object):
+    &quot;&quot;&quot;CRUD operations for the Animal collection in MongoDB&quot;&quot;&quot;
+
+    def __init__(self, username, password):
+        # Connection variables
+        USER = username
+        PASS = password
+        HOST = &#x27;localhost&#x27;
+        PORT = 27017
+        DB = &#x27;aac&#x27;
+        COL = &#x27;animals&#x27;
+
+        # Initialize the connection
+        self.client = MongoClient(&#x27;mongodb://%s:%s@%s:%d/?authSource=aac&#x27; % (USER, PASS, HOST, PORT))
+        self.database = self.client[&#x27;%s&#x27; % DB]
+        self.collection = self.database[&#x27;%s&#x27; % COL]
+
+    def create(self, data):
+        &quot;&quot;&quot;Insert a document into the collection.&quot;&quot;&quot;
+        if data is not None:
+            try:
+                self.collection.insert_one(data)
+                return True
+            except Exception as e:
+                print(&quot;An error occurred during insert:&quot;, e)
+                return False
+        else:
+            raise ValueError(&quot;Nothing to save, because data parameter is empty&quot;)
+
+    def read(self, query):
+        &quot;&quot;&quot;Query for documents in the collection.&quot;&quot;&quot;
+        if query is not None:
+            try:
+                cursor = self.collection.find(query)
+                return list(cursor)
+            except Exception as e:
+                print(&quot;An error occurred during read:&quot;, e)
+                return []
+        else:
+            raise ValueError(&quot;Query parameter is empty&quot;)
+    def update(self, query, update_data):</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-card-head">
+            <span>Enhanced: src/database.py</span>
+            <span class="tag-after">After</span>
+          </div>
+          <pre><code>    def ensure_indexes(self) -&gt; list[str]:
+        &quot;&quot;&quot;
+        Create compound ESR and analytical B-tree indexes to eliminate collection scans.
+
+        Index design (`idx_rescue_esr`) follows the MongoDB Equality-Sort-Range (ESR) rule:
+        1. Equality: `animal_type`, `sex_upon_outcome`, `breed` ($in)
+        2. Range: `age_upon_outcome_in_weeks` ($gte/$lte)
+        &quot;&quot;&quot;
+        created: list[str] = []
+        created.append(
+            self.collection.create_index(
+                [(&quot;animal_id&quot;, ASCENDING)],
+                unique=True,
+                name=&quot;ux_animal_id&quot;,
+            )
+        )
+        created.append(
+            self.collection.create_index(
+                [
+                    (&quot;animal_type&quot;, ASCENDING),
+                    (&quot;sex_upon_outcome&quot;, ASCENDING),
+                    (&quot;breed&quot;, ASCENDING),
+                    (&quot;age_upon_outcome_in_weeks&quot;, ASCENDING),
+                ],
+                name=&quot;idx_rescue_esr&quot;,
+            )
+        )
+        created.append(
+            self.collection.create_index(
+                [(&quot;breed&quot;, ASCENDING), (&quot;outcome_type&quot;, ASCENDING)],
+                name=&quot;idx_breed_outcome&quot;,
+            )
+        )
+        created.append(
+            self.collection.create_index(
+                [(&quot;age_upon_outcome_in_weeks&quot;, ASCENDING)],
+                name=&quot;idx_age_weeks&quot;,
+            )
+        )
+        return created
+
+    def create(self, animal: AnimalCreate) -&gt; str:
+        &quot;&quot;&quot;Insert a validated animal record and return its `animal_id`.&quot;&quot;&quot;
+        document = animal.model_dump()
+        try:
+            self.collection.insert_one(document)
+            return animal.animal_id
+        except DuplicateKeyError as exc:
+            raise DuplicateRecordError(
+                f&quot;Animal with animal_id &#x27;{animal.animal_id}&#x27; already exists.&quot;
+            ) from exc
+        except WriteError as exc:
+            raise SchemaValidationError(f&quot;MongoDB schema validation failed: {exc}&quot;) from exc
+</code></pre>
+        </div>
+      </div>
+      <div class="file-links">
+        <a href="https://github.com/BoomBloom/cs499-eportfolio/tree/main/artifacts/databases/original" target="_blank" class="btn btn-light">Browse All Original Files</a>
+        <a href="https://github.com/BoomBloom/cs499-eportfolio/tree/main/artifacts/databases/enhanced" target="_blank" class="btn">Browse All Enhanced Files</a>
+        <a href="https://github.com/BoomBloom/CS340-Grazioso-Salvare-Dashboard" target="_blank" class="btn btn-light">Dedicated CS 340 Repo</a>
+      </div>
+    </section>
+    
+    <article class="panel">
+      <h2>1. Artifact Description</h2>
+<p>The artifact selected for the Databases enhancement is the <strong>Grazioso Salvare Animal Shelter Dashboard and MongoDB CRUD Service</strong>, originally created in <strong>CS 340: Client/Server Development</strong> in August 2026 (Abuimeish, 2026a; SNHU, n.d.). The application was designed for Grazioso Salvare—an international rescue-dog training organization—to query the Austin Animal Center (AAC) Outcomes dataset stored in MongoDB, identify canine candidates suited for three specialized rescue disciplines (Water Rescue, Mountain/Wilderness Rescue, and Disaster/Individual Tracking), and display matching profiles in an interactive Plotly Dash data table, breed distribution chart, and Leaflet geolocation map.</p>
+<p>In its baseline academic state (<code>CRUD_Python_Module.py</code> and <code>ProjectTwoDashboard.ipynb</code>), the system consisted of a 67-line PyMongo wrapper class (<code>AnimalShelter</code>) paired with a single-notebook Dash client. Although the baseline implementation satisfied the introductory requirements of CS 340, a critical code review during Milestone One revealed four severe database engineering, security, and performance deficiencies:</p>
+<ol>
+<li><strong>Plaintext Credential Exposure and Insecure URI Construction:</strong> The Dash notebook hardcoded administrative database credentials directly in source code (<code>username = &quot;aacuser&quot;</code>, <code>password = &quot;SNHU1234!&quot;</code>), and the CRUD module interpolated them using unsafe <code>%</code>-string formatting without URL-escaping.</li>
+<li><strong>Absence of Authentication, Authorization, and Injection Controls:</strong> The data layer exposed unrestricted <code>update_many</code> and <code>delete_many</code> operations with zero role-based access control (RBAC), and accepted raw dictionary queries susceptible to NoSQL operator injection (e.g., <code>$where</code> or <code>$ne</code>).</li>
+<li><strong>Unindexed Full Collection Scans (<code>COLLSCAN</code>):</strong> Neither <code>CRUD_Python_Module.py</code> nor the database setup defined B-tree indexes. Furthermore, rescue queries relied on unanchored, case-insensitive <code>$regex</code> expressions that forced MongoDB to scan every document in the collection (<code>COLLSCAN</code>), resulting in poor scalability.</li>
+<li><strong>Absence of Schema Validation and Server-Side Aggregation:</strong> The database enforced no collection-level <code>$jsonSchema</code> rules, and the dashboard fetched the entire MongoDB collection (<code>db.read({})</code>) into client-side Pandas DataFrames for grouping and visualization.</li>
+</ol>
+<h2>2. Justification of Artifact Inclusion and Detailed Improvements</h2>
+<p>I selected the Grazioso Salvare MongoDB artifact for my ePortfolio because enterprise software systems depend on database layers that are simultaneously <strong>secure by default</strong>, <strong>structurally validated</strong>, and <strong>query-optimized</strong> at scale (Abuimeish, 2026a; Kleppmann, 2017; MongoDB, Inc., 2024). Identifying rescue candidates from shelter outcome records models real-world multi-attribute analytical workloads found in logistics, healthcare triage, and cloud SaaS platforms. Elevating a brittle academic PyMongo script into an authenticated, schema-enforced, index-backed data service directly showcases my competence in backend data engineering, query optimization, and defensive security.</p>
+<p>To transform this artifact into an industry-ready solution aligned with my Module One enhancement plan, I implemented four comprehensive enhancements:</p>
+<h3>A. Credential Isolation, JWT Authentication, and Role-Based Access Control (RBAC)</h3>
+<p>To eliminate hardcoded secrets and unrestricted data mutations, I separated configuration and identity verification into dedicated modules:</p>
+<ul>
+<li><strong>Environment-Isolated Configuration (<code>src/config.py</code>):</strong> Using <code>pydantic-settings</code> and <code>python-dotenv</code>, all database hostnames, ports, credentials, and signing secrets are loaded exclusively from environment variables (<code>.env</code>, excluded via <code>.gitignore</code>, with <code>.env.example</code> provided for reproducible setup). Connection URIs are constructed using <code>urllib.parse.quote_plus</code> rather than raw string interpolation.</li>
+<li><strong>bcrypt Password Hashing & HS256 JWT Tokens (<code>src/security.py</code>):</strong> User credentials are stored in a dedicated <code>users</code> collection as salted <code>bcrypt</code> hashes (cost factor 12). Upon login (<code>POST /auth/login</code>), the FastAPI service issues signed HMAC-SHA256 JSON Web Tokens carrying subject (<code>sub</code>), role (<code>role</code>), issued-at (<code>iat</code>), and expiration (<code>exp</code>) claims.</li>
+<li><strong>Least-Privilege RBAC Guards:</strong> Protected API endpoints enforce role policies via FastAPI dependency injection (<code>require_roles</code>): <code>viewer</code> accounts may read records and analytics; <code>trainer</code> accounts may create/update animal records and inspect execution plans; and only <code>admin</code> accounts may execute <code>DELETE</code> operations.</li>
+</ul>
+<h3>B. Defense-in-Depth Schema Validation & NoSQL Injection Prevention</h3>
+<p>To prevent malformed records and adversarial query payloads from reaching MongoDB:</p>
+<ul>
+<li><strong>Pydantic v2 DTOs (<code>src/schemas.py</code>):</strong> Created strict Data Transfer Objects (<code>AnimalCreate</code>, <code>AnimalUpdate</code>, <code>RescueAnimalFilter</code>) with <code>extra=&quot;forbid&quot;</code>, regex-validated <code>animal_id</code> identifiers, geographic coordinate bounds (<code>location_lat</code> in [-90, 90], <code>location_long</code> in [-180, 180]), and cross-field validation ensuring <code>min_age_weeks &lt;= max_age_weeks</code>.</li>
+<li><strong>NoSQL Operator Injection Sanitizer (<code>sanitize_filter</code>):</strong> Dynamic read queries pass through a recursive validator that rejects any <code>$</code>-prefixed MongoDB operator (<code>$where</code>, <code>$ne</code>, <code>$gt</code>, <code>$regex</code>) and dotted path traversal, limiting external filters strictly to allowlisted scalar fields.</li>
+<li><strong>MongoDB Collection-Level <code>$jsonSchema</code> Validation (<code>ANIMAL_JSON_SCHEMA</code>):</strong> Applied a strict database-engine validator (<code>validationLevel=&quot;strict&quot;</code>, <code>validationAction=&quot;error&quot;</code>) via <code>create_collection</code> / <code>collMod</code>. Even if a script bypasses the Python API and writes directly to MongoDB, <code>mongod</code> rejects documents with missing required fields, wrong BSON types, or out-of-range coordinates and ages.</li>
+</ul>
+<h3>C. Compound ESR B-Tree Indexing (<code>COLLSCAN</code> &rarr; <code>IXSCAN</code>)</h3>
+<p>To eliminate full collection scans, I designed four indexes in <code>AnimalShelterRepository.ensure_indexes()</code>, highlighted by:</p>
+<ul>
+<li><strong><code>ux_animal_id</code>:</strong> Unique B-tree index on <code>animal_id</code> enforcing entity uniqueness and <em>O</em>(log <em>n</em>) point lookups.</li>
+<li><strong><code>idx_rescue_esr</code>:</strong> A four-field compound index <code>(animal_type, sex_upon_outcome, breed, age_upon_outcome_in_weeks)</code> structured according to MongoDB's <strong>Equality-Sort-Range (ESR)</strong> indexing rule (MongoDB, Inc., 2024). By converting legacy unanchored <code>$regex</code> breed patterns into discrete <code>$in</code> breed sets paired with equality predicates (<code>animal_type</code>, <code>sex_upon_outcome</code>) and a trailing range predicate (<code>age_upon_outcome_in_weeks</code>), MongoDB's query planner selects <code>IXSCAN</code> with tight index bounds instead of scanning the entire collection.</li>
+<li><strong><code>idx_breed_outcome</code> & <code>idx_age_weeks</code>:</strong> Supporting analytical grouping and age-range lookups.</li>
+</ul>
+<h3>D. Server-Side MongoDB Aggregation Pipelines & FastAPI / Dash Modernization</h3>
+<p>Instead of loading every record into Python memory (<code>db.read({})</code>) and aggregating with Pandas:</p>
+<ul>
+<li><strong>Grouped Breed Summary Pipeline (<code>get_rescue_candidates_aggregated</code>):</strong> Chains <code>$match</code> (leveraging <code>idx_rescue_esr</code>) &rarr; <code>$group</code> (computing <code>total_candidates</code>, <code>average_age_weeks</code>, <code>min_age_weeks</code>, <code>max_age_weeks</code>, and candidate snapshots) &rarr; <code>$sort</code> &rarr; <code>$project</code> (<code>$round</code> and <code>$slice</code> top 5 sample records) directly inside the MongoDB engine.</li>
+<li><strong>Single-Round-Trip <code>$facet</code> Dashboard Pipeline (<code>get_dashboard_summary_facet</code>):</strong> Executes <code>breed_distribution</code>, <code>outcome_breakdown</code>, and <code>age_stats</code> concurrently in one database round-trip.</li>
+<li><strong>Enhanced Dash UI & Automated PyTest Suite:</strong> Refactored the Dash dashboard (<code>src/dashboard.py</code>) to consume <code>AnimalShelterRepository</code> and server-side <code>$facet</code> aggregations without hardcoded credentials, and authored 27 automated unit and integration tests (<code>pytest</code>) achieving a <strong>100% pass rate</strong> against a live local <code>mongod</code> instance.</li>
+</ul>
+<h3>Architectural and Database Performance Comparison</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Architectural Dimension</th>
+<th>Baseline Implementation (CS 340)</th>
+<th>Enhanced Implementation (CS 499)</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Credential Storage</strong></td>
+<td>Plaintext <code>username</code>/<code>password</code> in notebook</td>
+<td><code>.env</code> / <code>pydantic-settings</code> + <code>quote_plus</code> URI escaping</td>
+</tr>
+<tr>
+<td><strong>Authentication & RBAC</strong></td>
+<td>None; unrestricted open CRUD access</td>
+<td>Salted <code>bcrypt</code> hashes + <code>HS256</code> JWT + RBAC (<code>admin</code>/<code>trainer</code>/<code>viewer</code>)</td>
+</tr>
+<tr>
+<td><strong>Injection & Input Defense</strong></td>
+<td>Raw dictionary passthrough; no validation</td>
+<td>Pydantic v2 DTOs + <code>sanitize_filter</code> blocking <code>$</code> operators</td>
+</tr>
+<tr>
+<td><strong>Database Schema Integrity</strong></td>
+<td>Schemaless; arbitrary corrupt writes allowed</td>
+<td>MongoDB <code>$jsonSchema</code> (<code>validationLevel=&quot;strict&quot;</code>, <code>error</code>)</td>
+</tr>
+<tr>
+<td><strong>Query Indexing Strategy</strong></td>
+<td>None (100% <code>COLLSCAN</code> with <code>$regex</code>)</td>
+<td>Compound ESR B-tree index (<code>idx_rescue_esr</code>) + unique <code>ux_animal_id</code></td>
+</tr>
+<tr>
+<td><strong>Aggregation Execution</strong></td>
+<td>Client-side full fetch + Pandas <code>groupby</code></td>
+<td>Server-side MongoDB Aggregation Pipelines (<code>$match</code>, <code>$group</code>, <code>$facet</code>)</td>
+</tr>
+<tr>
+<td><strong>Automated Verification</strong></td>
+<td>0 automated tests</td>
+<td><strong>27 PyTest unit & integration tests (100% pass rate)</strong></td>
+</tr>
+</tbody></table></div>
+<h3>Empirical MongoDB <code>.explain(&quot;executionStats&quot;)</code> Benchmark (<em>N</em> = 10,000 Documents)</h3>
+<p>Executed via <code>src/benchmark.py</code> against a live local <code>mongod</code> instance seeded with 10,000 deterministic Austin Animal Center records (median latency across 10 trials):</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Workload / Rescue Profile</th>
+<th>Docs Returned</th>
+<th><code>COLLSCAN</code> Docs Examined</th>
+<th><code>IXSCAN</code> Docs Examined</th>
+<th>Scan Reduction</th>
+<th><code>COLLSCAN</code> Latency</th>
+<th><code>IXSCAN</code> Latency</th>
+<th>Speedup</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Water Rescue</strong></td>
+<td>67</td>
+<td>10,000</td>
+<td><strong>67</strong></td>
+<td><strong>99.33%</strong></td>
+<td>2.408 ms</td>
+<td><strong>0.500 ms</strong></td>
+<td><strong>4.81x</strong></td>
+</tr>
+<tr>
+<td><strong>Mountain Rescue</strong></td>
+<td>109</td>
+<td>10,000</td>
+<td><strong>109</strong></td>
+<td><strong>98.91%</strong></td>
+<td>2.774 ms</td>
+<td><strong>0.910 ms</strong></td>
+<td><strong>3.05x</strong></td>
+</tr>
+<tr>
+<td><strong>Disaster Tracking</strong></td>
+<td>214</td>
+<td>10,000</td>
+<td><strong>214</strong></td>
+<td><strong>97.86%</strong></td>
+<td>3.778 ms</td>
+<td><strong>1.913 ms</strong></td>
+<td><strong>1.98x</strong></td>
+</tr>
+<tr>
+<td><strong>Breed Aggregation (Water)</strong></td>
+<td>4 groups</td>
+<td>Full Fetch + Pandas</td>
+<td>Server Pipeline</td>
+<td>Zero full transfer</td>
+<td>29.033 ms</td>
+<td><strong>1.871 ms</strong></td>
+<td><strong>15.52x</strong></td>
+</tr>
+</tbody></table></div>
+<h2>3. Alignment with Course Outcomes and Outcome-Coverage Updates</h2>
+<p>These enhancements fully satisfy the program outcomes planned for Category Three during Module One (Abuimeish, 2026a; SNHU, n.d.):</p>
+<ul>
+<li>**Course Outcome 3 (<em>Design and evaluate computing solutions that solve a given problem using algorithmic principles and computer science practices and standards appropriate to its solution, while managing the trade-offs involved in design choices</em>):**</li>
+</ul>
+<p>I directly evaluated and managed core database engineering trade-offs. Compound B-tree indexes (<code>idx_rescue_esr</code>, <code>idx_breed_outcome</code>) consume additional RAM and incur <em>O</em>(log <em>n</em>) B-tree maintenance overhead on writes, yet reduce query scan volume by <strong>97.86%–99.33%</strong> (from 10,000 documents to exact result cardinality) and accelerate queries up to <strong>4.81x</strong>. Similarly, delegating grouping and statistical summarization to MongoDB's C++ aggregation engine eliminates transferring 10,000 raw documents across IPC/network sockets into Python memory, yielding a <strong>15.52x</strong> end-to-end speedup for dashboard analytics.</p>
+<ul>
+<li>**Course Outcome 4 (<em>Demonstrate an ability to use well-founded and innovative techniques, skills, and tools in computing practices for the purpose of implementing computer solutions that deliver value and accomplish industry-specific goals</em>):**</li>
+</ul>
+<p>I transitioned a single-file academic script into a modular, containerized-ready service using industry-standard technologies: <strong>FastAPI</strong> with interactive OpenAPI documentation, <strong>Pydantic v2</strong> schema validation, <strong>PyMongo</strong> index and aggregation frameworks, <strong>MongoDB <code>$jsonSchema</code></strong>, <strong>PyTest</strong> integration testing, and reproducible benchmarking (<code>src/benchmark.py</code>).</p>
+<ul>
+<li>**Course Outcome 5 (<em>Develop a security mindset that anticipates adversarial exploits in software architecture and designs to expose potential vulnerabilities, mitigate design flaws, and ensure privacy and enhanced security of data and resources</em>):**</li>
+</ul>
+<p>I mitigated every major vulnerability identified in the Milestone One audit: hardcoded credentials were isolated into <code>.env</code> files, plaintext password risks were eliminated via salted <code>bcrypt</code> hashing, unauthorized endpoint mutations were blocked by <code>HS256</code> JWT verification and RBAC role guards, NoSQL injection (<code>$where</code>, <code>$ne</code>) was neutralized by <code>sanitize_filter</code>, and bulk deletion (<code>delete_many({})</code>) was replaced by targeted <code>animal_id</code> deletion.</p>
+<ul>
+<li>**Course Outcome 1 (<em>Employ strategies for building collaborative environments that enable diverse audiences to support organizational decision making in the field of computer science</em>):**</li>
+</ul>
+<p>Auto-generated OpenAPI/Swagger schemas (<code>/docs</code>), structured repository layouts, deterministic dataset seeding (<code>src/seed.py</code>), and environment templates (<code>.env.example</code>) enable cross-functional backend engineers, QA testers, and shelter operations teams to onboard rapidly and collaborate around a single source of truth.</p>
+<ul>
+<li>**Course Outcome 2 (<em>Professional Oral, Written, and Visual Communications</em>):**</li>
+</ul>
+<p>Clear technical documentation (<code>enhanced/README.md</code>), ASCII architectural diagrams, interactive Dash visualizations, and this empirical narrative communicate database trade-offs and security controls coherently to both technical reviewers and organizational stakeholders.</p>
+<h3>Outcome-Coverage Plan Evaluation, Feedback Integration & Updates</h3>
+<p>In response to instructor feedback from Module One emphasizing <strong>consistency between database filters and aggregation queries</strong>, both <code>find_rescue_candidates()</code> and <code>get_rescue_candidates_aggregated()</code> invoke the single <code>build_rescue_mongo_query()</code> builder (<code>src/database.py</code>), guaranteeing identical <code>$in</code> breed sets, sex filters, and age-range bounds across raw document lookups, <code>.explain()</code> telemetry, and server-side analytics. With this Module Seven final polish complete, <strong>all planned enhancements and course outcomes across Category One (Software Design & Engineering), Category Two (Algorithms & Data Structures), and Category Three (Databases) are fully implemented, verified, and integrated into the final ePortfolio</strong>.</p>
+<h2>4. Reflection on the Engineering Process and Technical Challenges</h2>
+<p>Re-engineering the CS 340 artifact reinforced an essential lesson in database systems: <strong>application correctness cannot rely solely on UI-level logic—data integrity, query scalability, and security must be enforced across every layer down to the database engine itself</strong> (Kleppmann, 2017; OWASP Foundation, 2021). Building both an automated PyTest suite and a live <code>.explain(&quot;executionStats&quot;)</code> benchmark transformed abstract concepts like B-tree selectivity and pipeline pushdown into measurable engineering decisions.</p>
+<p>During implementation, I encountered and resolved four substantive technical challenges:</p>
+<h3>Challenge 1: Why Unanchored <code>$regex</code> Defeated B-Tree Indexing</h3>
+<p>In the original CS 340 notebook, breed filters used unanchored, case-insensitive regular expressions (<code>&quot;$regex&quot;: &quot;Labrador Retriever Mix|...&quot;</code>, <code>&quot;$options&quot;: &quot;i&quot;</code>). When profiling query plans, I observed that unanchored case-insensitive regexes cannot leverage B-tree index prefix bounds, causing MongoDB to fall back to expensive scans.</p>
+<p><strong>Resolution:</strong> Following MongoDB's Equality-Sort-Range (ESR) rule, I refactored rescue profile breed filters into explicit <code>$in</code> breed arrays paired with equality fields (<code>animal_type</code>, <code>sex_upon_outcome</code>) and a trailing range predicate (<code>age_upon_outcome_in_weeks</code>), backed by the compound index <code>idx_rescue_esr</code>. Empirical <code>.explain(&quot;executionStats&quot;)</code> confirmed 100% index selectivity (<code>totalDocsExamined == nReturned</code>), cutting scanned documents from 10,000 down to 67–214.</p>
+<h3>Challenge 2: FastAPI Dependency Injection Secret Mismatch During JWT Testing</h3>
+<p>During initial integration testing of <code>/rescue/water</code>, tokens minted by <code>/auth/login</code> immediately returned <code>401 Unauthorized</code> on protected routes. Tracing the failure revealed that <code>create_app()</code> injected the test <code>Settings</code> object into the login route, while <code>get_current_user</code> resolved <code>Depends(get_settings)</code> independently, reading a different cached <code>JWT_SECRET_KEY</code>.</p>
+<p><strong>Resolution:</strong> I registered <code>app.dependency_overrides[get_settings] = lambda: cfg</code> inside the <code>create_app()</code> factory, ensuring all authentication dependencies and token issuers share one deterministic configuration graph in both test and production environments.</p>
+<h3>Challenge 3: Enforcing Defense-in-Depth Validation Without Breaking Testability</h3>
+<p>Enforcing <code>$jsonSchema</code> inside MongoDB ensures malformed documents are rejected even if Python code is bypassed, yet mock libraries like <code>mongomock</code> do not implement MongoDB's <code>collMod</code> command.</p>
+<p><strong>Resolution:</strong> I designed <code>AnimalShelterRepository.apply_schema_validation()</code> to apply <code>validationLevel=&quot;strict&quot;</code> and <code>validationAction=&quot;error&quot;</code> on live <code>mongod</code> servers while catching <code>NotImplementedError</code> gracefully for lightweight unit mocks, and verified real <code>WriteError</code> rejections directly in <code>tests/test_database.py</code> against the local MongoDB daemon.</p>
+<h3>Challenge 4: Eliminating Client-Side Memory Bloat via <code>$facet</code> Pipelines</h3>
+<p>The original Dash dashboard executed <code>db.read({})</code> on startup and inside callbacks, pulling the entire dataset into Pandas before computing pie charts.</p>
+<p><strong>Resolution:</strong> I engineered <code>get_dashboard_summary_facet()</code> using MongoDB's <code>$facet</code> stage so <code>mongod</code> computes breed counts, outcome breakdowns, and aggregate age statistics in a single server-side pass—delivering a <strong>15.52x speedup</strong> over client-side full-collection Pandas grouping and ensuring the UI scales cleanly as the shelter dataset grows.</p>
+<h2>5. References</h2>
+<ul>
+<li>Abuimeish, M. (2026a). <em>CS 499 Module One assignment: ePortfolio enhancement plan</em>. Southern New Hampshire University. https://boombloom.github.io/cs499-eportfolio/</li>
+<li>Abuimeish, M. (2026b). <em>CS 340 Project Two: Grazioso Salvare dashboard</em> [Source code]. GitHub. https://github.com/BoomBloom/CS340-Grazioso-Salvare-Dashboard</li>
+<li>Kleppmann, M. (2017). <em>Designing data-intensive applications: The big ideas behind reliable, scalable, and maintainable systems</em>. O'Reilly Media.</li>
+<li>MongoDB, Inc. (2024). <em>MongoDB manual: Compound indexes, ESR rule, schema validation, and aggregation pipeline optimization</em>. https://www.mongodb.com/docs/manual/</li>
+<li>OWASP Foundation. (2021). <em>OWASP Top 10: Injection and broken access control</em>. https://owasp.org/www-project-top-ten/</li>
+<li>Southern New Hampshire University. (n.d.). <em>CS 499 Milestone Four guidelines and rubric: Enhancement three: Databases</em> [Course document]. Brightspace.</li>
+</ul>
+    </article>
+  </main>
+  <footer>
+    <p>&copy; 2026 Mohannad Abuimeish. All rights reserved. | <a href="../index.html">Back to ePortfolio Home</a></p>
+    <p>CS 499: Computer Science Capstone | Southern New Hampshire University</p>
+  </footer>
+</body>
+</html>
