@@ -497,23 +497,23 @@ footer a { color: var(--accent); text-decoration: none; }
 <h2>3. Alignment with Course Outcomes and Outcome-Coverage Updates</h2>
 <p>These enhancements fully satisfy the program outcomes planned for Category Three during Module One (Abuimeish, 2026a; SNHU, n.d.):</p>
 <ul>
-<li>**Course Outcome 3 (<em>Design and evaluate computing solutions that solve a given problem using algorithmic principles and computer science practices and standards appropriate to its solution, while managing the trade-offs involved in design choices</em>):**</li>
+<li><strong>Course Outcome 3 (<em>Design and evaluate computing solutions that solve a given problem using algorithmic principles and computer science practices and standards appropriate to its solution, while managing the trade-offs involved in design choices</em>):</strong></li>
 </ul>
 <p>I directly evaluated and managed core database engineering trade-offs. Compound B-tree indexes (<code>idx_rescue_esr</code>, <code>idx_breed_outcome</code>) consume additional RAM and incur <em>O</em>(log <em>n</em>) B-tree maintenance overhead on writes, yet reduce query scan volume by <strong>97.86%–99.33%</strong> (from 10,000 documents to exact result cardinality) and accelerate queries up to <strong>4.81x</strong>. Similarly, delegating grouping and statistical summarization to MongoDB's C++ aggregation engine eliminates transferring 10,000 raw documents across IPC/network sockets into Python memory, yielding a <strong>15.52x</strong> end-to-end speedup for dashboard analytics.</p>
 <ul>
-<li>**Course Outcome 4 (<em>Demonstrate an ability to use well-founded and innovative techniques, skills, and tools in computing practices for the purpose of implementing computer solutions that deliver value and accomplish industry-specific goals</em>):**</li>
+<li><strong>Course Outcome 4 (<em>Demonstrate an ability to use well-founded and innovative techniques, skills, and tools in computing practices for the purpose of implementing computer solutions that deliver value and accomplish industry-specific goals</em>):</strong></li>
 </ul>
 <p>I transitioned a single-file academic script into a modular, containerized-ready service using industry-standard technologies: <strong>FastAPI</strong> with interactive OpenAPI documentation, <strong>Pydantic v2</strong> schema validation, <strong>PyMongo</strong> index and aggregation frameworks, <strong>MongoDB <code>$jsonSchema</code></strong>, <strong>PyTest</strong> integration testing, and reproducible benchmarking (<code>src/benchmark.py</code>).</p>
 <ul>
-<li>**Course Outcome 5 (<em>Develop a security mindset that anticipates adversarial exploits in software architecture and designs to expose potential vulnerabilities, mitigate design flaws, and ensure privacy and enhanced security of data and resources</em>):**</li>
+<li><strong>Course Outcome 5 (<em>Develop a security mindset that anticipates adversarial exploits in software architecture and designs to expose potential vulnerabilities, mitigate design flaws, and ensure privacy and enhanced security of data and resources</em>):</strong></li>
 </ul>
 <p>I mitigated every major vulnerability identified in the Milestone One audit: hardcoded credentials were isolated into <code>.env</code> files, plaintext password risks were eliminated via salted <code>bcrypt</code> hashing, unauthorized endpoint mutations were blocked by <code>HS256</code> JWT verification and RBAC role guards, NoSQL injection (<code>$where</code>, <code>$ne</code>) was neutralized by <code>sanitize_filter</code>, and bulk deletion (<code>delete_many({})</code>) was replaced by targeted <code>animal_id</code> deletion.</p>
 <ul>
-<li>**Course Outcome 1 (<em>Employ strategies for building collaborative environments that enable diverse audiences to support organizational decision making in the field of computer science</em>):**</li>
+<li><strong>Course Outcome 1 (<em>Employ strategies for building collaborative environments that enable diverse audiences to support organizational decision making in the field of computer science</em>):</strong></li>
 </ul>
 <p>Auto-generated OpenAPI/Swagger schemas (<code>/docs</code>), structured repository layouts, deterministic dataset seeding (<code>src/seed.py</code>), and environment templates (<code>.env.example</code>) enable cross-functional backend engineers, QA testers, and shelter operations teams to onboard rapidly and collaborate around a single source of truth.</p>
 <ul>
-<li>**Course Outcome 2 (<em>Professional Oral, Written, and Visual Communications</em>):**</li>
+<li><strong>Course Outcome 2 (<em>Professional Oral, Written, and Visual Communications</em>):</strong></li>
 </ul>
 <p>Clear technical documentation (<code>enhanced/README.md</code>), ASCII architectural diagrams, interactive Dash visualizations, and this empirical narrative communicate database trade-offs and security controls coherently to both technical reviewers and organizational stakeholders.</p>
 <h3>Outcome-Coverage Plan Evaluation, Feedback Integration & Updates</h3>
