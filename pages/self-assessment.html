@@ -245,21 +245,21 @@ footer a { color: var(--accent); text-decoration: none; }
 <p>This maturation crystallized my career specialization as an <strong>Enterprise Software Engineer</strong> focused on <strong>backend systems architecture, microservices, and full-stack API integration</strong>. Across the projects in this portfolio and throughout my degree, my strongest technical differentiators lie in diagnosing structural bottlenecks in legacy codebases, refactoring tightly coupled logic into clean modular layers, and backing design choices with empirical benchmarks and automated test suites. Rather than viewing coding as an isolated activity, I approach engineering as a disciplined lifecycle connecting stakeholder requirements, algorithmic trade-offs, secure persistence, and clear technical communication. To build on this foundation after graduation, I plan to earn the <strong>AWS Certified Solutions Architect – Associate</strong> (or <strong>Google Cloud Associate Cloud Engineer</strong>) certification and <strong>CompTIA Security+</strong>, followed by pursuing a Master of Science in Computer Science or Software Engineering after two to three years of industry practice.</p>
 <h2>2. Core Competencies Across the Computer Science Program</h2>
 <h3>Collaborating in a Team Environment</h3>
-<p>Effective software engineering depends on shared conventions, transparent review workflows, and iterative teamwork rather than solitary heroics. Outside of the artifacts featured in this portfolio, **CS 250 (<em>Software Development Lifecycle</em>)** grounded me in Agile and Scrum collaboration through the <em>SNHU Travel</em> project. Working with user stories taught me to decompose high-level product goals into testable increments with explicit acceptance criteria, estimate backlog items during sprint planning, and adapt cleanly when product priorities shifted mid-sprint. Those habits carried directly into my capstone workflow: across every artifact repository, I enforced standard project layouts (Maven, GNU <code>Makefile</code>, and FastAPI/PyTest structures), atomic Git commit histories, Javadoc/OpenAPI contracts, and reproducible environment templates (<code>.env.example</code>, deterministic seeders) so teammates, QA engineers, and reviewers can clone, build, and verify any service within minutes. Additionally, recording and structuring the <strong>Milestone One Informal Code Review</strong> strengthened my ability to conduct constructive peer walkthroughs that surface architectural debt early and align engineering and management teams around shared remediation plans.</p>
+<p>Effective software engineering depends on shared conventions, transparent review workflows, and iterative teamwork rather than solitary heroics. Outside of the artifacts featured in this portfolio, **<a href="https://github.com/BoomBloom/CS250" target="_blank">CS 250 (<em>Software Development Lifecycle</em>)</a>** grounded me in Agile and Scrum collaboration through the <em>SNHU Travel</em> project. Working with user stories taught me to decompose high-level product goals into testable increments with explicit acceptance criteria, estimate backlog items during sprint planning, and adapt cleanly when product priorities shifted mid-sprint. Those habits carried directly into my capstone workflow: across every artifact repository, I enforced standard project layouts (Maven, GNU <code>Makefile</code>, and FastAPI/PyTest structures), atomic Git commit histories, Javadoc/OpenAPI contracts, and reproducible environment templates (<code>.env.example</code>, deterministic seeders) so teammates, QA engineers, and reviewers can clone, build, and verify any service within minutes. Additionally, recording and structuring the <strong><a href="https://youtu.be/QhhhAIi65uo" target="_blank">Milestone One Informal Code Review</a></strong> strengthened my ability to conduct constructive peer walkthroughs that surface architectural debt early and align engineering and management teams around shared remediation plans.</p>
 <h3>Communicating with Stakeholders</h3>
-<p>Technical rigor loses organizational value if engineers cannot translate architectural decisions into business impact for diverse audiences. In **CS 255 (<em>System Analysis and Design</em>)**, the <em>DriverPass</em> driving-education project challenged me to analyze raw client interview transcripts and synthesize stakeholder needs—covering practice exams, lesson scheduling, package purchases, and role-specific workflows for students, instructors, and administrators—into structured functional requirements, non-functional constraints, and UML class and behavioral diagrams. That experience directly informs how I present technical work in this ePortfolio. Rather than leaving codebases as raw repositories, I paired each enhancement with structured architectural diagrams, before-and-after comparison tables, and empirical telemetry—translating low-level mechanics such as JaCoCo coverage (93% instruction / 100% service layer), <code>std::chrono</code> latency microbenchmarks (1,277.53× search speedup), and MongoDB <code>.explain(&quot;executionStats&quot;)</code> scan reductions (99.33% fewer documents examined) into clear, decision-ready evidence for both engineering peers and non-technical stakeholders.</p>
+<p>Technical rigor loses organizational value if engineers cannot translate architectural decisions into business impact for diverse audiences. In **<a href="https://github.com/BoomBloom/CS255" target="_blank">CS 255 (<em>System Analysis and Design</em>)</a>**, the <em>DriverPass</em> driving-education project challenged me to analyze raw client interview transcripts and synthesize stakeholder needs—covering practice exams, lesson scheduling, package purchases, and role-specific workflows for students, instructors, and administrators—into structured functional requirements, non-functional constraints, and UML class and behavioral diagrams. That experience directly informs how I present technical work in this ePortfolio. Rather than leaving codebases as raw repositories, I paired each enhancement with structured architectural diagrams, before-and-after comparison tables, and empirical telemetry—translating low-level mechanics such as JaCoCo coverage (93% instruction / 100% service layer), <code>std::chrono</code> latency microbenchmarks (1,277.53× search speedup), and MongoDB <code>.explain(&quot;executionStats&quot;)</code> scan reductions (99.33% fewer documents examined) into clear, decision-ready evidence for both engineering peers and non-technical stakeholders.</p>
 <h3>Data Structures and Algorithms</h3>
-<p>Selecting the right data structure and managing its time-space trade-offs determines whether a system scales gracefully or collapses under production load. Outside of my capstone algorithms artifact, **CS 370 (<em>Current and Emerging Trends in Computer Science</em>)** deepened my algorithmic problem-solving through the <em>Pirate Intelligent Agent</em> project, in which I trained a Deep Q-Learning agent using experience replay and reward-penalty shaping to autonomously navigate an 8×8 maze without hard-coded pathfinding rules, while **CS 330 (<em>Computational Graphics and Visualization</em>)** reinforced matrix mathematics and spatial pipeline optimization in C++.</p>
-<p>Within this ePortfolio, **CS 300 (<em>ABCU Advising Assistance Program</em>)** serves as the quantitative centerpiece of my algorithmic mastery. Auditing the original C++ implementation exposed a naive, unbalanced Binary Search Tree (BST) whose worst-case height degenerated to <em>O</em>(<em>n</em>) on sorted course catalogs, alongside passive string-based prerequisite lists and raw-pointer memory management. Refactoring the system into a self-balancing <strong>AVL Tree</strong> (<code>LL</code>, <code>RR</code>, <code>LR</code>, and <code>RL</code> rotations) with <code>std::unique_ptr</code> RAII move semantics and adding a <strong>Directed Acyclic Graph (<code>CourseGraph</code>)</strong> supporting 3-color DFS cycle detection and Kahn's topological sort transformed both safety and scalability. Accepting a modest 4-byte height field per <code>AVLNode</code> (~400 KB across 50,000 nodes) and minor rotational bookkeeping eliminated linear degeneration: at <em>N</em> = 50,000 sorted records, tree height dropped from <strong>50,000 to 16</strong>, sorted insertion accelerated <strong>285×</strong> (2.54 s to 8.9 ms), and 5,000 random searches accelerated <strong>1,277.53×</strong> (1,229,040.4 µs to 962.0 µs), backed by a 10/10 passing C++20 unit test suite.</p>
+<p>Selecting the right data structure and managing its time-space trade-offs determines whether a system scales gracefully or collapses under production load. Outside of my capstone algorithms artifact, **<a href="https://github.com/BoomBloom/CS-370-Project-Two-Pirate-Intelligent-Agent" target="_blank">CS 370 (<em>Current and Emerging Trends in Computer Science</em>)</a>** deepened my algorithmic problem-solving through the <em>Pirate Intelligent Agent</em> project, in which I trained a Deep Q-Learning agent using experience replay and reward-penalty shaping to autonomously navigate an 8×8 maze without hard-coded pathfinding rules, while **<a href="https://github.com/BoomBloom/snhu-cs330-portfolio" target="_blank">CS 330 (<em>Computational Graphics and Visualization</em>)</a>** reinforced matrix mathematics and spatial pipeline optimization in C++.</p>
+<p>Within this ePortfolio, **<a href="https://github.com/BoomBloom/CS300-ABCU-Advising-Program" target="_blank">CS 300 (<em>ABCU Advising Assistance Program</em>)</a>** serves as the quantitative centerpiece of my algorithmic mastery. Auditing the original C++ implementation exposed a naive, unbalanced Binary Search Tree (BST) whose worst-case height degenerated to <em>O</em>(<em>n</em>) on sorted course catalogs, alongside passive string-based prerequisite lists and raw-pointer memory management. Refactoring the system into a self-balancing <strong>AVL Tree</strong> (<code>LL</code>, <code>RR</code>, <code>LR</code>, and <code>RL</code> rotations) with <code>std::unique_ptr</code> RAII move semantics and adding a <strong>Directed Acyclic Graph (<code>CourseGraph</code>)</strong> supporting 3-color DFS cycle detection and Kahn's topological sort transformed both safety and scalability. Accepting a modest 4-byte height field per <code>AVLNode</code> (~400 KB across 50,000 nodes) and minor rotational bookkeeping eliminated linear degeneration: at <em>N</em> = 50,000 sorted records, tree height dropped from <strong>50,000 to 16</strong>, sorted insertion accelerated <strong>285×</strong> (2.54 s to 8.9 ms), and 5,000 random searches accelerated <strong>1,277.53×</strong> (1,229,040.4 µs to 962.0 µs), backed by a 10/10 passing C++20 unit test suite.</p>
 <h3>Software Engineering and Databases</h3>
-<p>Modern backend engineering sits at the intersection of maintainable application architecture and high-integrity, index-backed persistence. Outside the three capstone artifacts, two full-stack and mobile projects broadened my engineering range: in **CS 465 (<em>Full Stack Development I</em>)**, I built the <em>Travlr Getaways</em> application on the <strong>MEAN stack</strong> (MongoDB, Express, Angular, Node.js with Handlebars templating), connecting a customer-facing travel portal with an administrative single-page application (SPA) over RESTful endpoints; and in **CS 360 (<em>Mobile Architecture and Programming</em>)**, I engineered <em>SmartInventory</em>, a native Java Android application featuring a user authentication portal, full CRUD persistence backed by SQLite, and automated SMS low-stock alerts.</p>
-<p>My capstone enhancements in <strong>CS 320</strong> and <strong>CS 340</strong> push these principles to enterprise production standards:</p>
+<p>Modern backend engineering sits at the intersection of maintainable application architecture and high-integrity, index-backed persistence. Outside the three capstone artifacts, two full-stack and mobile projects broadened my engineering range: in **<a href="https://github.com/BoomBloom/CS-465" target="_blank">CS 465 (<em>Full Stack Development I</em>)</a>**, I built the <em>Travlr Getaways</em> application on the <strong>MEAN stack</strong> (MongoDB, Express, Angular, Node.js with Handlebars templating), connecting a customer-facing travel portal with an administrative single-page application (SPA) over RESTful endpoints; and in **<a href="https://github.com/BoomBloom/snhu-cs360-portfolio" target="_blank">CS 360 (<em>Mobile Architecture and Programming</em>)</a>**, I engineered <em>SmartInventory</em>, a native Java Android application featuring a user authentication portal, full CRUD persistence backed by SQLite, and automated SMS low-stock alerts.</p>
+<p>My capstone enhancements in <strong><a href="https://github.com/BoomBloom/CS320-final-project" target="_blank">CS 320</a></strong> and <strong><a href="https://github.com/BoomBloom/CS340-Grazioso-Salvare-Dashboard" target="_blank">CS 340</a></strong> push these principles to enterprise production standards:</p>
 <ul>
 <li>**Software Design & Engineering (CS 320 — <em>Grand Strand Systems</em>):<strong> I replaced a monolithic, mutable <code>HashMap</code>-based service with a decoupled </strong>Controller–Service–Repository<strong> architecture in Java 17. Domain entities became immutable (<code>private final</code>) and validated fail-fast via the Gang of Four </strong>Builder<strong> pattern with a <code>toBuilder()</code> copy-mutation workflow, persistence moved behind a <code>ContactRepository</code> contract backed by <code>ConcurrentHashMap</code>, and legacy JUnit 4 tests were upgraded to </strong>77 JUnit 5, Mockito 5, and AssertJ tests<strong> (including 30-thread concurrency stress verification) achieving </strong>93% instruction coverage<strong> and </strong>100% service-layer coverage**.</li>
 <li>**Databases (CS 340 — <em>Grazioso Salvare Animal Rescue Service</em>):<strong> I elevated a 67-line PyMongo wrapper and single-notebook Dash client into a layered </strong>FastAPI<strong> and </strong>Plotly Dash<strong> service backed by strict MongoDB </strong><code>$jsonSchema</code><strong> enforcement (<code>validationLevel=&quot;strict&quot;</code>), Pydantic v2 DTOs, a four-field </strong>Equality-Sort-Range (ESR)<strong> compound B-tree index (<code>idx_rescue_esr</code>), and server-side </strong><code>$match</code>/<code>$group</code>/<code>$facet</code> aggregation pipelines<strong>. Replacing unanchored <code>$regex</code> scans with index-aligned <code>$in</code> breed sets cut examined documents by </strong>97.86%–99.33%<strong> (<code>COLLSCAN</code> to <code>IXSCAN</code>), and shifting analytics into MongoDB delivered a </strong>15.52× speedup<strong> over client-side Pandas grouping across </strong>27/27 passing PyTest integration tests**.</li>
 </ul>
 <h3>Security Mindset</h3>
-<p>Anticipating adversarial abuse requires embedding security controls across transport, application logic, memory ownership, and storage rather than bolting them on afterward. Outside this portfolio, **CS 305 (<em>Software Security</em>)** (<em>Artemis Financial Security Modernization</em>) trained me to perform structured vulnerability assessments and remediate REST API weaknesses using <strong>SHA-256 cryptographic hashing</strong> and <strong>HTTPS/TLS transport hardening</strong> in a Spring Boot service. I carried that same security-first discipline across every layer of my capstone artifacts:</p>
+<p>Anticipating adversarial abuse requires embedding security controls across transport, application logic, memory ownership, and storage rather than bolting them on afterward. Outside this portfolio, **<a href="https://github.com/BoomBloom/CS-305-Software-Security" target="_blank">CS 305 (<em>Software Security</em>)</a>** (<em>Artemis Financial Security Modernization</em>) trained me to perform structured vulnerability assessments and remediate REST API weaknesses using <strong>SHA-256 cryptographic hashing</strong> and <strong>HTTPS/TLS transport hardening</strong> in a Spring Boot service. I carried that same security-first discipline across every layer of my capstone artifacts:</p>
 <ul>
 <li><strong>CS 320:</strong> Eliminated time-of-check to time-of-use (TOCTOU) race conditions via object immutability, enforced strict regex and boundary validation at object construction, prevented internal stack leakage through DTO envelopes and custom domain exceptions, and masked sensitive phone numbers in <code>toString()</code> logs.</li>
 <li><strong>CS 300:</strong> Neutralized <strong>Algorithmic Complexity Denial-of-Service</strong> vectors by guaranteeing <em>O</em>(log <em>n</em>) AVL height bounds on adversarial sorted inputs, eliminated dangling pointers, double-frees, and use-after-free risks via <code>std::unique_ptr</code> RAII single-ownership semantics, and prevented infinite recursion crashes through 3-color DFS prerequisite cycle detection.</li>
@@ -274,16 +274,90 @@ footer a { color: var(--accent); text-decoration: none; }
 <li><strong>Enhancement Three — Databases (CS 340, Python / FastAPI / MongoDB):</strong> Demonstrates zero-trust credential management, RBAC authorization, schema enforcement, compound ESR B-tree indexing, and server-side aggregation pipelines (<strong>Outcomes 1, 2, 3, 4, 5</strong>).</li>
 </ol>
 <p>Together, these artifacts validate my readiness to design, secure, optimize, document, and deliver production software systems in an enterprise engineering role.</p>
-<h2>4. References</h2>
+<h2>4. Linked Coursework & Capstone Repositories</h2>
+<p>All referenced outside coursework and capstone artifact repositories are publicly accessible on GitHub:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Course / Deliverable</th>
+<th>Competency Area</th>
+<th>Repository / Media Link</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>CS 499 ePortfolio</strong></td>
+<td>Capstone Portal & Narratives</td>
+<td><a href="https://github.com/BoomBloom/cs499-eportfolio" target="_blank">https://github.com/BoomBloom/cs499-eportfolio</a></td>
+</tr>
+<tr>
+<td><strong>CS 499 Code Review</strong></td>
+<td>Informal Walkthrough Video</td>
+<td><a href="https://youtu.be/QhhhAIi65uo" target="_blank">https://youtu.be/QhhhAIi65uo</a></td>
+</tr>
+<tr>
+<td><strong>CS 320 (Capstone Artifact 1)</strong></td>
+<td>Software Design & Engineering</td>
+<td><a href="https://github.com/BoomBloom/CS320-final-project" target="_blank">https://github.com/BoomBloom/CS320-final-project</a></td>
+</tr>
+<tr>
+<td><strong>CS 300 (Capstone Artifact 2)</strong></td>
+<td>Algorithms & Data Structures</td>
+<td><a href="https://github.com/BoomBloom/CS300-ABCU-Advising-Program" target="_blank">https://github.com/BoomBloom/CS300-ABCU-Advising-Program</a></td>
+</tr>
+<tr>
+<td><strong>CS 340 (Capstone Artifact 3)</strong></td>
+<td>Databases & Security</td>
+<td><a href="https://github.com/BoomBloom/CS340-Grazioso-Salvare-Dashboard" target="_blank">https://github.com/BoomBloom/CS340-Grazioso-Salvare-Dashboard</a></td>
+</tr>
+<tr>
+<td><strong>CS 250 (Outside Course)</strong></td>
+<td>Agile & Team Collaboration</td>
+<td><a href="https://github.com/BoomBloom/CS250" target="_blank">https://github.com/BoomBloom/CS250</a></td>
+</tr>
+<tr>
+<td><strong>CS 255 (Outside Course)</strong></td>
+<td>Stakeholder & UML Analysis</td>
+<td><a href="https://github.com/BoomBloom/CS255" target="_blank">https://github.com/BoomBloom/CS255</a></td>
+</tr>
+<tr>
+<td><strong>CS 305 (Outside Course)</strong></td>
+<td>Software Security & TLS/SHA-256</td>
+<td><a href="https://github.com/BoomBloom/CS-305-Software-Security" target="_blank">https://github.com/BoomBloom/CS-305-Software-Security</a></td>
+</tr>
+<tr>
+<td><strong>CS 330 (Outside Course)</strong></td>
+<td>3D Graphics & C++ Pipelines</td>
+<td><a href="https://github.com/BoomBloom/snhu-cs330-portfolio" target="_blank">https://github.com/BoomBloom/snhu-cs330-portfolio</a></td>
+</tr>
+<tr>
+<td><strong>CS 360 (Outside Course)</strong></td>
+<td>Mobile Architecture & SQLite</td>
+<td><a href="https://github.com/BoomBloom/snhu-cs360-portfolio" target="_blank">https://github.com/BoomBloom/snhu-cs360-portfolio</a></td>
+</tr>
+<tr>
+<td><strong>CS 370 (Outside Course)</strong></td>
+<td>Deep Q-Learning Intelligent Agent</td>
+<td><a href="https://github.com/BoomBloom/CS-370-Project-Two-Pirate-Intelligent-Agent" target="_blank">https://github.com/BoomBloom/CS-370-Project-Two-Pirate-Intelligent-Agent</a></td>
+</tr>
+<tr>
+<td><strong>CS 465 (Outside Course)</strong></td>
+<td>Full-Stack MEAN Architecture</td>
+<td><a href="https://github.com/BoomBloom/CS-465" target="_blank">https://github.com/BoomBloom/CS-465</a></td>
+</tr>
+</tbody></table></div>
+<h2>5. References</h2>
 <ul>
-<li>Abuimeish, M. (2026a). <em>CS 499 Module One assignment: ePortfolio enhancement plan</em>. Southern New Hampshire University. https://boombloom.github.io/cs499-eportfolio/</li>
-<li>Abuimeish, M. (2026b). <em>CS250, CS255, CS-305-Software-Security, CS-370, CS-465, and snhu-cs360-portfolio</em> [Course repositories]. GitHub. https://github.com/BoomBloom</li>
+<li>Abuimeish, M. (2026a). <em>CS 499 Module One assignment: ePortfolio enhancement plan</em>. Southern New Hampshire University. <a href="https://boombloom.github.io/cs499-eportfolio/" target="_blank">https://boombloom.github.io/cs499-eportfolio/</a></li>
+<li>Abuimeish, M. (2026b). <em>CS 250: Software development lifecycle reflection</em> [Repository]. GitHub. <a href="https://github.com/BoomBloom/CS250" target="_blank">https://github.com/BoomBloom/CS250</a></li>
+<li>Abuimeish, M. (2026c). <em>CS 255: System analysis and design (DriverPass)</em> [Repository]. GitHub. <a href="https://github.com/BoomBloom/CS255" target="_blank">https://github.com/BoomBloom/CS255</a></li>
+<li>Abuimeish, M. (2026d). <em>CS 305: Artemis Financial software security modernization</em> [Repository]. GitHub. <a href="https://github.com/BoomBloom/CS-305-Software-Security" target="_blank">https://github.com/BoomBloom/CS-305-Software-Security</a></li>
+<li>Abuimeish, M. (2026e). <em>CS 330: Computational graphics and visualization portfolio</em> [Repository]. GitHub. <a href="https://github.com/BoomBloom/snhu-cs330-portfolio" target="_blank">https://github.com/BoomBloom/snhu-cs330-portfolio</a></li>
+<li>Abuimeish, M. (2026f). <em>CS 360: SmartInventory Android application portfolio</em> [Repository]. GitHub. <a href="https://github.com/BoomBloom/snhu-cs360-portfolio" target="_blank">https://github.com/BoomBloom/snhu-cs360-portfolio</a></li>
+<li>Abuimeish, M. (2026g). <em>CS 370: Pirate intelligent agent (Deep Q-Learning)</em> [Repository]. GitHub. <a href="https://github.com/BoomBloom/CS-370-Project-Two-Pirate-Intelligent-Agent" target="_blank">https://github.com/BoomBloom/CS-370-Project-Two-Pirate-Intelligent-Agent</a></li>
+<li>Abuimeish, M. (2026h). <em>CS 465: Travlr Getaways MEAN full-stack application</em> [Repository]. GitHub. <a href="https://github.com/BoomBloom/CS-465" target="_blank">https://github.com/BoomBloom/CS-465</a></li>
 <li>Bloch, J. (2018). <em>Effective Java</em> (3rd ed.). Addison-Wesley Professional.</li>
 <li>Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2022). <em>Introduction to algorithms</em> (4th ed.). MIT Press.</li>
 <li>Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). <em>Design patterns: Elements of reusable object-oriented software</em>. Addison-Wesley.</li>
 <li>Kleppmann, M. (2017). <em>Designing data-intensive applications: The big ideas behind reliable, scalable, and maintainable systems</em>. O'Reilly Media.</li>
-<li>MongoDB, Inc. (2024). <em>MongoDB manual: Compound indexes, ESR rule, schema validation, and aggregation pipeline optimization</em>. https://www.mongodb.com/docs/manual/</li>
-<li>OWASP Foundation. (2021). <em>OWASP Top 10: The ten most critical web application security risks</em>. https://owasp.org/www-project-top-ten/</li>
+<li>MongoDB, Inc. (2024). <em>MongoDB manual: Compound indexes, ESR rule, schema validation, and aggregation pipeline optimization</em>. <a href="https://www.mongodb.com/docs/manual/" target="_blank">https://www.mongodb.com/docs/manual/</a></li>
+<li>OWASP Foundation. (2021). <em>OWASP Top 10: The ten most critical web application security risks</em>. <a href="https://owasp.org/www-project-top-ten/" target="_blank">https://owasp.org/www-project-top-ten/</a></li>
 <li>Southern New Hampshire University. (n.d.). <em>CS 499 Computer Science capstone final project guidelines and rubric</em> [Course document]. Brightspace.</li>
 </ul>
     </article>
