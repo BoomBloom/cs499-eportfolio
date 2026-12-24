@@ -2,7 +2,6 @@
 **Student:** Mohannad Abuimeish  
 **Institution:** Southern New Hampshire University  
 **Degree:** Bachelor of Science in Computer Science  
-**Specialization:** Enterprise Software Engineering, Backend Systems Architecture & Full-Stack API Integration  
 **Live ePortfolio Site:** [https://boombloom.github.io/cs499-eportfolio/](https://boombloom.github.io/cs499-eportfolio/)  
 **Milestone One Code Review Video:** [https://youtu.be/QhhhAIi65uo](https://youtu.be/QhhhAIi65uo)
 
