@@ -3,7 +3,7 @@
 **Institution:** Southern New Hampshire University  
 **Student:** Mohannad Abuimeish  
 **Degree:** Bachelor of Science in Computer Science  
-**Specialization:** Enterprise Software Engineering, Backend Systems Architecture & Full-Stack API Integration  
+**Career goal, updated December 2026:** Software onboarding, implementation or business analysis  
 **Date:** December 4, 2026  
 
 ---
@@ -11,7 +11,7 @@
 ## 1. Introduction: Academic Journey, Strengths, and Career Trajectory
 Completing the Bachelor of Science in Computer Science at Southern New Hampshire University (SNHU) and assembling this capstone ePortfolio marks the transition from writing code that merely satisfies functional prompts to engineering resilient, measurable, production-grade software systems. When I began the program roughly three years ago, my view of software development was largely syntax-driven: if an application compiled, ran without exceptions, and produced expected outputs on happy-path inputs, it felt complete. Progressing through SNHU's core software engineering, systems design, security, and full-stack curriculum—and culminating in the iterative enhancements of CS 499—fundamentally reshaped that perspective. Today, I evaluate every computing solution against non-functional rigor: architectural decoupling, deterministic asymptotic bounds, thread safety, automated regression verification, and proactive defense-in-depth security.
 
-This maturation crystallized my career specialization as an **Enterprise Software Engineer** focused on **backend systems architecture, microservices, and full-stack API integration**. Across the projects in this portfolio and throughout my degree, my strongest technical differentiators lie in diagnosing structural bottlenecks in legacy codebases, refactoring tightly coupled logic into clean modular layers, and backing design choices with empirical benchmarks and automated test suites. Rather than viewing coding as an isolated activity, I approach engineering as a disciplined lifecycle connecting stakeholder requirements, algorithmic trade-offs, secure persistence, and clear technical communication. To build on this foundation after graduation, I plan to earn the **AWS Certified Solutions Architect – Associate** (or **Google Cloud Associate Cloud Engineer**) certification and **CompTIA Security+**, followed by pursuing a Master of Science in Computer Science or Software Engineering after two to three years of industry practice.
+I want to use this knowledge in a technology role that connects people and software, such as software onboarding, implementation or business analysis. Before this degree I managed food and beverage at Etihad Airways, where I trained cabin crew and led a team. Across the projects in this portfolio and throughout my degree, my strongest technical differentiators lie in diagnosing structural bottlenecks in legacy codebases, refactoring tightly coupled logic into clean modular layers, and backing design choices with empirical benchmarks and automated test suites. Rather than viewing coding as an isolated activity, I approach engineering as a disciplined lifecycle connecting stakeholder requirements, algorithmic trade-offs, secure persistence, and clear technical communication.
 
 ---
 
@@ -51,7 +51,7 @@ The components that follow this self-assessment form a cohesive full-stack syste
 3. **Enhancement Two — Algorithms & Data Structures (CS 300, C++20):** Demonstrates deterministic logarithmic performance, RAII memory safety, graph-based dependency validation, and empirical complexity trade-off analysis (**Outcomes 3, 4, 5**).
 4. **Enhancement Three — Databases (CS 340, Python / FastAPI / MongoDB):** Demonstrates zero-trust credential management, RBAC authorization, schema enforcement, compound ESR B-tree indexing, and server-side aggregation pipelines (**Outcomes 1, 2, 3, 4, 5**).
 
-Together, these artifacts validate my readiness to design, secure, optimize, document, and deliver production software systems in an enterprise engineering role.
+Together, these artifacts show how I approached design, security, performance, documentation and testing in my final degree project.
 
 ---
 
