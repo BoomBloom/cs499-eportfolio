@@ -22,8 +22,11 @@ The portfolio demonstrates mastery across all three required Computer Science ca
 
 ```text
 cs499-eportfolio/
-├── index.html                                           # Main GitHub Pages ePortfolio portal
+├── index.html                                           # Front page
+├── hexon.html                                          # Personal AI experiment, separate from the degree
+├── assets/                                             # Photo and font for the front page
 ├── pages/                                               # Rendered HTML pages with Before/After comparisons
+│   ├── university.html                                  # Full degree portfolio
 │   ├── self-assessment.html                             # Rendered Professional Self-Assessment
 │   ├── software-design.html                             # Enhancement 1 narrative + Java code diff
 │   ├── algorithms.html                                  # Enhancement 2 narrative + C++20 code diff

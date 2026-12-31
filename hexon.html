@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Hexon: a personal AI evaluation project that tested whether a custom language helps an AI model write code. Separate from the Computer Science capstone.">
+  <title>Hexon case study | Personal AI evaluation project</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --secondary: #0f172a;
+      --accent: #0ea5e9;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --soft-bg: #f1f5f9;
+      --text: #334155;
+      --muted: #64748b;
+      --text-heading: #0f172a;
+      --border: #e2e8f0;
+      --tag-bg: #eff6ff;
+      --tag-text: #1d4ed8;
+      --note-bg: #fffbeb;
+      --note-border: #f59e0b;
+      --note-text: #78350f;
+      --good: #166534;
+      --good-bg: #dcfce7;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #93c5fd;
+        --primary-light: #60a5fa;
+        --bg: #0b1120;
+        --card-bg: #111a2e;
+        --soft-bg: #16213a;
+        --text: #cbd5e1;
+        --muted: #94a3b8;
+        --text-heading: #f1f5f9;
+        --border: #1f2d47;
+        --tag-bg: #172554;
+        --tag-text: #bfdbfe;
+        --note-bg: #2a1f0a;
+        --note-border: #d97706;
+        --note-text: #fde68a;
+        --good: #bbf7d0;
+        --good-bg: #14532d;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background-color: var(--bg);
+    }
+
+    a {
+      color: var(--primary-light);
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: #fff;
+      color: #0f172a;
+      padding: 0.5rem 1rem;
+      z-index: 2000;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+    }
+
+    /* Navigation, matching the capstone page */
+    header {
+      background-color: var(--secondary);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.5rem;
+    }
+
+    .nav-brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav-brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 0.4rem 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-links .back {
+      color: #7dd3fc;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 3.5rem 1.5rem 3rem;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: #fef3c7;
+      color: #78350f;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 9999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #bfdbfe;
+    }
+
+    .badge-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.4rem;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e0f2fe;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    /* Layout */
+    main {
+      max-width: 920px;
+      margin: 2.5rem auto 3rem;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    .section-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.6rem;
+      color: var(--text-heading);
+      line-height: 1.3;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-top: 0.2rem;
+    }
+
+    p + p {
+      margin-top: 0.85rem;
+    }
+
+    .notice {
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--note-border);
+      color: var(--note-text);
+      border-radius: 10px;
+      padding: 1.1rem 1.3rem;
+      margin-bottom: 2.5rem;
+      font-size: 0.97rem;
+    }
+
+    .notice strong {
+      color: inherit;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1.6rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .lead {
+      font-size: 1.12rem;
+      color: var(--text-heading);
+      font-weight: 600;
+    }
+
+    /* At a glance */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary-light);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+
+    .stat .num {
+      display: block;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--text-heading);
+      line-height: 1.15;
+    }
+
+    .stat .label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .small-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Role split */
+    .split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .split h3,
+    .card h3 {
+      font-size: 1.1rem;
+      color: var(--text-heading);
+      margin-bottom: 0.6rem;
+    }
+
+    .who-me {
+      border-top: 4px solid var(--accent);
+    }
+
+    .who-ai {
+      border-top: 4px solid #94a3b8;
+    }
+
+    ul.clean {
+      list-style: none;
+    }
+
+    ul.clean li {
+      position: relative;
+      padding-left: 1.25rem;
+      margin: 0.45rem 0;
+      font-size: 0.96rem;
+    }
+
+    ul.clean li::before {
+      content: "";
+      position: absolute;
+      left: 0.1rem;
+      top: 0.62em;
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Method steps */
+    ol.steps {
+      list-style: none;
+      counter-reset: step;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    ol.steps li {
+      counter-increment: step;
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem 1rem 3.6rem;
+    }
+
+    ol.steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      width: 1.9rem;
+      height: 1.9rem;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    ol.steps strong {
+      color: var(--text-heading);
+    }
+
+    /* Outcome */
+    .result {
+      border-left: 5px solid var(--good);
+    }
+
+    .result-pill {
+      display: inline-block;
+      background: var(--good-bg);
+      color: var(--good);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+    }
+
+    /* Tags */
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+
+    .tech-tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 0.8rem;
+      padding: 0.26rem 0.62rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--secondary);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border: 1px solid #334155;
+    }
+
+    .btn:hover {
+      background-color: #1e3a8a;
+    }
+
+    footer {
+      background-color: var(--secondary);
+      color: #94a3b8;
+      text-align: center;
+      padding: 2.2rem 1rem;
+      font-size: 0.9rem;
+      border-top: 1px solid #334155;
+    }
+
+    footer p + p {
+      margin-top: 0.45rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        padding: 0.75rem 1rem;
+      }
+
+      .nav-links {
+        gap: 0.3rem 0.9rem;
+      }
+
+      .nav-links a {
+        font-size: 0.86rem;
+      }
+
+      .hero {
+        padding: 2.5rem 1.1rem 2.2rem;
+      }
+
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      main {
+        padding: 0 1rem;
+        margin-top: 1.75rem;
+      }
+
+      .section-header h2 {
+        font-size: 1.35rem;
+      }
+
+      .card {
+        padding: 1.2rem 1.1rem;
+      }
+
+      .stat .num {
+        font-size: 1.6rem;
+      }
+
+      ol.steps li {
+        padding-left: 3.2rem;
+      }
+
+      ol.steps li::before {
+        left: 0.8rem;
+      }
+    }
+
+    @media print {
+      header {
+        position: static;
+      }
+
+      .card,
+      .stat,
+      ol.steps li {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <nav aria-label="Case study">
+      <a href="#top" class="nav-brand">Mohannad <span>Abuimeish</span></a>
+      <ul class="nav-links">
+        <li><a href="#question">Question</a></li>
+        <li><a href="#role">My role</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#outcome">Outcome</a></li>
+        <li><a href="#limits">Limitations</a></li>
+        <li><a href="#next">Next experiment</a></li>
+        <li><a class="back" href="index.html">My portfolio</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-content">
+      <span class="eyebrow">Personal project, separate from my degree</span>
+      <h1>Hexon: does a custom language help an AI model write code?</h1>
+      <p>A small AI evaluation I ran in December 2026. The result went against my own idea, and I recorded it that way.</p>
+      <div class="badge-container">
+        <span class="badge">Personal AI evaluation</span>
+        <span class="badge">Code written by AI tools</span>
+        <span class="badge">5 approaches, 24 tasks</span>
+        <span class="badge">One model, one run</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="main">
+    <div class="notice" role="note">
+      <strong>Not part of the Computer Science capstone.</strong>
+      I wrote the code for my university projects myself. Hexon is different: I set the goals, directed AI tools to build the prototype and evaluated the results. AI tools wrote all of the code for this project.
+    </div>
+
+    <section id="glance" aria-labelledby="glance-title">
+      <div class="section-header">
+        <h2 id="glance-title">At a glance</h2>
+        <p>The scale of the evaluation, as recorded in the project's results notes</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="num">5</span><span class="label">approaches compared</span></div>
+        <div class="stat"><span class="num">24</span><span class="label">coding tasks</span></div>
+        <div class="stat"><span class="num">1,745</span><span class="label">requests sent to the model in total</span></div>
+        <div class="stat"><span class="num">1</span><span class="label">AI model, tested in one run</span></div>
+      </div>
+      <p class="small-note">This page summarises private project notes. The source code, the repository and the raw results are not published here.</p>
+    </section>
+
+    <section id="question" aria-labelledby="question-title">
+      <div class="section-header">
+        <h2 id="question-title">The question</h2>
+        <p>What I wanted to find out</p>
+      </div>
+      <div class="card">
+        <p class="lead">Would an AI model write code more successfully in a language designed for it than in a language it already knows well, such as Python?</p>
+        <p>I had an idea for a custom programming language that might be easier for an AI model to work with. Hexon put that idea to a direct test: the same AI model, the same set of coding tasks, and plain Python as the familiar option to beat.</p>
+      </div>
+    </section>
+
+    <section id="role" aria-labelledby="role-title">
+      <div class="section-header">
+        <h2 id="role-title">Who did what</h2>
+        <p>My part and the AI tools' part, kept separate</p>
+      </div>
+      <div class="split">
+        <div class="card who-me">
+          <h3>What I did</h3>
+          <ul class="clean">
+            <li>Set the question and the goals for the project.</li>
+            <li>Directed AI tools to build the prototype and the evaluation.</li>
+            <li>Reviewed the results and recorded the conclusion, including that my own idea did worse.</li>
+          </ul>
+        </div>
+        <div class="card who-ai">
+          <h3>What AI tools did</h3>
+          <ul class="clean">
+            <li>Wrote all of the code for the prototype language.</li>
+            <li>Wrote the code that ran the evaluation.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" aria-labelledby="method-title">
+      <div class="section-header">
+        <h2 id="method-title">Method</h2>
+        <p>How the comparison was set up</p>
+      </div>
+      <ol class="steps">
+        <li><strong>Pick the options.</strong> Five approaches went into the comparison, including plain Python and my proposed language.</li>
+        <li><strong>Use the same work for each.</strong> The approaches were compared on the same set of 24 coding tasks, so they were judged on equal terms.</li>
+        <li><strong>Keep the model fixed.</strong> One AI model answered every task, so differences came from the approach rather than from switching models.</li>
+        <li><strong>Run it and compare.</strong> The evaluation sent 1,745 requests to the model in a single run. I then compared how each approach performed.</li>
+      </ol>
+    </section>
+
+    <section id="outcome" aria-labelledby="outcome-title">
+      <div class="section-header">
+        <h2 id="outcome-title">Outcome</h2>
+        <p>What the evaluation showed</p>
+      </div>
+      <div class="card result">
+        <span class="result-pill">Result</span>
+        <p class="lead">Plain Python performed better than my proposed language in this evaluation.</p>
+        <p>The test answered the question it was built for, even though the answer was not the one I hoped for. I kept the result as it was rather than looking for a way to present the custom language as a success.</p>
+        <p>For product and operations work, the part I would reuse is the habit: turn an idea into a question that can be tested, compare it fairly with the simple option, and accept the answer.</p>
+        <div class="tech-tags" aria-label="Skills shown">
+          <span class="tech-tag">Framing a testable question</span>
+          <span class="tech-tag">Fair comparison</span>
+          <span class="tech-tag">Evaluating AI output</span>
+          <span class="tech-tag">Reporting a negative result</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-title">
+      <div class="section-header">
+        <h2 id="limits-title">Limitations</h2>
+        <p>Why this result should be read narrowly</p>
+      </div>
+      <div class="card">
+        <ul class="clean">
+          <li><strong>One model.</strong> Other AI models could behave differently.</li>
+          <li><strong>One run.</strong> The evaluation was not repeated, so I cannot say how much the results would vary from run to run.</li>
+          <li><strong>A small task set.</strong> 24 tasks is enough for a first check, not a general conclusion about AI and programming languages.</li>
+          <li><strong>AI-written test setup.</strong> AI tools wrote the code that ran the evaluation. Errors in that setup could affect the result, and an independent check would make it stronger.</li>
+          <li><strong>A test, not a product.</strong> Hexon was a prototype built for this comparison. The result says nothing about how the language would do in real projects.</li>
+        </ul>
+        <p class="small-note" style="margin-top: 0.9rem;">One possible reason for the result is that AI models have seen far more Python than any new language. This evaluation did not test that explanation.</p>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-title">
+      <div class="section-header">
+        <h2 id="next-title">A practical next experiment</h2>
+        <p>What I would do before drawing any wider conclusion</p>
+      </div>
+      <div class="card">
+        <ul class="clean">
+          <li><strong>Decide the bar first.</strong> Write down in advance what result would justify more work, for example matching plain Python on the same tasks.</li>
+          <li><strong>Repeat the run.</strong> Run the same 24 tasks at least three times to see whether the result holds.</li>
+          <li><strong>Add a second model.</strong> Check whether a different AI model shows the same pattern.</li>
+          <li><strong>Get a second reviewer.</strong> Ask someone else to check a sample of the tasks and answers.</li>
+        </ul>
+        <p style="margin-top: 0.9rem;">If plain Python still does better after that, the sensible decision is to stop work on the custom language.</p>
+      </div>
+    </section>
+
+    <p><a class="btn" href="index.html">Back to my portfolio</a></p>
+  </main>
+
+  <footer>
+    <p>Hexon is a personal AI evaluation project. It is not part of CS 499 or my degree coursework.</p>
+    <p><a href="index.html">Mohannad Abuimeish</a></p>
+  </footer>
+</body>
+</html>
